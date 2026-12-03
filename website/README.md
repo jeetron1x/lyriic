@@ -12,7 +12,7 @@ Production-ready, high-performance single-page marketing website for **Lyriic** 
 - **Smooth Scroll**: Lenis integrated with GSAP's ticker (`gsap.ticker.add` + `lagSmoothing(0)`)
 - **Animations**: GSAP + ScrollTrigger (Strict Mode safe with `gsap.context()`, respects `prefers-reduced-motion`)
 - **Icons**: Lucide React
-- **Zero Heavy 3D**: CSS / Canvas / SVG only, 60–120 FPS kinetic typography.
+- **Zero Heavy 3D**: CSS / Canvas / SVG only, fluid hardware-accelerated kinetic typography.
 
 ---
 

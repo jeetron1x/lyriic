@@ -104,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload }) => {
         {/* Subtle Pill Tag */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-2 border border-white/10 text-xs font-semibold text-tertiary mb-6 sm:mb-8 shadow-sm">
           <span className="w-2 h-2 rounded-full bg-primary" />
-          <span className="text-secondary">v1.0.0 Official Release</span>
+          <span className="text-secondary">v1.0.1 Official Release</span>
           <span className="text-white/20">·</span>
           <span>Windows 10 / 11</span>
         </div>
@@ -165,7 +165,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload }) => {
 
         {/* Fine Print Under CTAs */}
         <p className="mt-4 text-xs text-tertiary/70 font-sans tracking-wide">
-          Free and open source · Windows 10 or 11 · v1.0.0
+          Free and open source · Windows 10 or 11 · v1.0.1
         </p>
 
         {/* Hero App Mockup Window */}

@@ -14,7 +14,7 @@ export const Showcase: React.FC = () => {
   const steps = [
     {
       index: '01',
-      title: 'Kinetic Lyrics at 120 FPS',
+      title: 'Fluid Kinetic Lyrics',
       subtitle: 'Word-by-word spring-damped motion',
       description:
         'Spring-damped word-by-word animated lyrics, always centered at 50vh. Intelligent instrumental detection automatically pulses subtle "···" dots during solos and drops.',

@@ -29,12 +29,12 @@ export const FaqAccordion: React.FC = () => {
     {
       question: 'What are the system requirements?',
       answer:
-        'Lyriic runs on Windows 10 (64-bit) and Windows 11 (64-bit). It requires no dedicated GPU or heavy 3D hardware; all lyric animations and ambient glows are optimized for efficient 60-120 FPS rendering on modern Windows PCs.',
+        'Lyriic runs on Windows 10 (64-bit) and Windows 11 (64-bit). It requires no dedicated GPU or heavy 3D hardware; all lyric animations and ambient glows are hardware-accelerated for fluid, high-refresh rendering on modern Windows PCs.',
     },
     {
       question: 'Is there a portable version available?',
       answer:
-        'Yes! Alongside the standard Windows setup installer (Lyriic-Setup-1.0.0.exe), we publish a standalone portable ZIP archive (Lyriic-1.0.0-win.zip) on our GitHub Releases page. Extract it anywhere and run without installation.',
+        'Yes! Alongside the standard Windows setup installer (Lyriic-Setup-1.0.1.exe), we publish a standalone portable ZIP archive (Lyriic-1.0.1-win.zip) on our GitHub Releases page. Extract it anywhere and run without installation.',
     },
     {
       question: 'How do I report a bug or request a feature?',

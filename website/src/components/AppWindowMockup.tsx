@@ -139,7 +139,7 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
           <span className="text-xs font-semibold text-secondary tracking-wide flex items-center gap-2">
             Lyriic
             <span className="text-[10px] text-tertiary px-1.5 py-0.5 rounded bg-white/5 font-mono">
-              v1.0.0
+              v1.0.1
             </span>
           </span>
           <span className="text-white/20 text-xs hidden sm:inline">|</span>
@@ -195,7 +195,7 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
             <span className="text-xs text-primary font-mono px-3 py-1 rounded-full bg-primary-20 border border-primary/30 flex items-center gap-1.5">
               <Sparkles className="w-3 h-3 animate-spin" />
               <span className="hidden sm:inline">{lyricStyle}</span>
-              <span className="text-secondary/60">120 FPS</span>
+              <span className="text-secondary/60">Studio Sync</span>
             </span>
           </div>
         </div>

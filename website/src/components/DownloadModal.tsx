@@ -52,7 +52,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-20 text-primary-80 text-xs font-semibold uppercase tracking-wider mb-3">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Official Release v1.0.0
+            Official Release v1.0.1
           </div>
           <h3 id="download-modal-title" className="text-2xl sm:text-3xl font-display font-bold text-secondary">
             Get Lyriic for Windows
@@ -66,7 +66,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
         <div className="space-y-4">
           {/* Primary Installer */}
           <a
-            href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.0/Lyriic-Setup-1.0.0.exe"
+            href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.1/Lyriic-Setup-1.0.1.exe"
             className="flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-surface-2 border border-white/10 hover:border-primary/50 transition-all group"
             download
           >
@@ -84,18 +84,18 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
                   </span>
                 </div>
                 <p className="text-xs text-tertiary mt-0.5">
-                  Lyriic-Setup-1.0.0.exe · Fast setup with auto-shortcuts
+                  Lyriic-Setup-1.0.1.exe · Fast setup with auto-shortcuts
                 </p>
               </div>
             </div>
             <div className="text-right hidden sm:block">
-              <span className="text-xs font-mono text-tertiary">~78 MB</span>
+              <span className="text-xs font-mono text-tertiary">~106 MB</span>
             </div>
           </a>
 
           {/* Portable Zip */}
           <a
-            href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.0/Lyriic-1.0.0-win.zip"
+            href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.1/Lyriic-1.0.1-win.zip"
             className="flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-surface-2/60 border border-white/10 hover:border-white/20 transition-all group"
             download
           >
@@ -108,7 +108,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
                   Portable ZIP Archive
                 </span>
                 <p className="text-xs text-tertiary mt-0.5">
-                  Lyriic-1.0.0-win.zip · Extract and run directly without install
+                  Lyriic-1.0.1-win.zip · Extract and run directly without install
                 </p>
               </div>
             </div>
