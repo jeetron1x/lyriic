@@ -34,7 +34,7 @@ export const FaqAccordion: React.FC = () => {
     {
       question: 'Is there a portable version available?',
       answer:
-        'Yes! Alongside the standard Windows setup installer (Lyriic-Setup-1.0.1.exe), we publish a standalone portable ZIP archive (Lyriic-1.0.1-win.zip) on our GitHub Releases page. Extract it anywhere and run without installation.',
+        'Yes! Alongside the standard Windows setup installer (Lyriic-Setup-1.0.2.exe), we publish a standalone single-file Portable executable (Lyriic-1.0.2-Portable.exe) and portable ZIP archive (Lyriic-1.0.2-win.zip) with built-in automatic updates—run anywhere without installation.',
     },
     {
       question: 'How do I report a bug or request a feature?',

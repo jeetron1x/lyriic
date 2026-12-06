@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
               rel="noopener noreferrer"
               className="text-sm hover:text-secondary transition-colors"
             >
-              Releases & Downloads (v1.0.1)
+              Releases & Downloads (v1.0.2)
             </a>
             <a
               href="https://github.com/jeetron1x/lyriic/issues"
@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-4">
             <span>Windows 10 / 11</span>
             <span>·</span>
-            <span>Version 1.0.1</span>
+            <span>Version 1.0.2</span>
             <span>·</span>
             <span className="text-primary font-mono">100% Local</span>
           </div>

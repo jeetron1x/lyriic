@@ -139,7 +139,7 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
           <span className="text-xs font-semibold text-secondary tracking-wide flex items-center gap-2">
             Lyriic
             <span className="text-[10px] text-tertiary px-1.5 py-0.5 rounded bg-white/5 font-mono">
-              v1.0.1
+              v1.0.2
             </span>
           </span>
           <span className="text-white/20 text-xs hidden sm:inline">|</span>

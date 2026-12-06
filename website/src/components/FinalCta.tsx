@@ -122,7 +122,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenDownload }) => {
 
         {/* Fine Print Caption */}
         <p className="mt-5 text-xs text-tertiary/70 font-sans tracking-wide">
-          Free and open source · Windows 10 or 11 · v1.0.1
+          Free and open source · Windows 10 or 11 · v1.0.2
         </p>
       </div>
     </section>
