@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LYRIIC — v1.0.3 · Lyrics in Motion</title>
-  <meta name="description" content="Lyriic v1.0.3 for Windows 10 & 11. Word-by-word kinetic lyrics, Celestial constellations, Comet ribbons, CODE IDE stage, Spatial 3D, Minimal, and Dual Cassette." />
-  <meta name="theme-color" content="#090a0f" />
+  <title>LYRIIC — Lyrics in Motion</title>
+  <meta name="description" content="Lyriic for Windows 10 & 11. Word-by-word kinetic lyrics, real-time visual stages, and clean desktop playback." />
+  <meta name="theme-color" content="#08090d" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jeetron1x.github.io/lyriic/" />
-  <meta property="og:title" content="LYRIIC — v1.0.3 · Lyrics in Motion" />
-  <meta property="og:description" content="Windows music player with 120 FPS kinetic lyrics, Celestial, Comet, CODE IDE stages, ambient edge lighting, and smoky glass overlay." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c12'/%3E%3Cpath d='M7 16C7 16 9.5 8 13 8C16.5 8 15.5 24 19 24C22.5 24 25 16 25 16' stroke='%23fb6e90' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f5f2eb'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="LYRIIC — Lyrics in Motion" />
+  <meta property="og:description" content="A Windows music player built around living lyrics." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c12'/%3E%3Cpath d='M7 16C7 16 9.5 8 13 8C16.5 8 15.5 24 19 24C22.5 24 25 16 25 16' stroke='%23e53e4e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f5f2eb'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,20 +18,15 @@
 
   <style>
     :root {
-      --ink: oklch(0.13 0.014 265);
-      --paper: oklch(0.96 0.008 90);
-      --mist: oklch(0.76 0.012 265);
-      --rule: oklch(0.96 0.008 90 / 0.18);
-      --rose: oklch(0.73 0.18 355);
-      --rose-glow: oklch(0.73 0.18 355 / 0.55);
-      --amber: oklch(0.84 0.13 80);
-      --amber-glow: oklch(0.84 0.13 80 / 0.5);
-      --cyan: oklch(0.78 0.12 215);
-      --cyan-glow: oklch(0.78 0.12 215 / 0.5);
+      --ink: #08090d;
+      --paper: #f3f1ec;
+      --mist: rgba(243, 241, 236, 0.58);
+      --rule: rgba(243, 241, 236, 0.16);
+      --accent: #e53e4e;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --gutter: max(16px, 4.5vw, env(safe-area-inset-left));
+      --gutter: max(20px, 4.5vw, env(safe-area-inset-left));
 
-      --band: 18px;
+      --band: 16px;
       --inset: 49vh;
       --slit-alpha: 1;
       --hero-opacity: 1;
@@ -51,7 +46,7 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       scrollbar-width: thin;
-      scrollbar-color: oklch(0.96 0.008 90 / 0.25) transparent;
+      scrollbar-color: rgba(243, 241, 236, 0.2) transparent;
     }
 
     body {
@@ -61,7 +56,7 @@
     }
 
     ::selection {
-      background: var(--rose-glow);
+      background: rgba(243, 241, 236, 0.22);
       color: var(--paper);
     }
 
@@ -78,9 +73,9 @@
     }
 
     a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--rose);
-      outline-offset: 3px;
-      border-radius: 6px;
+      outline: 1.5px solid var(--paper);
+      outline-offset: 4px;
+      border-radius: 3px;
     }
 
     /* ================= LOADER ================= */
@@ -93,8 +88,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      transition: opacity 0.6s var(--ease), visibility 0.6s var(--ease);
+      gap: 18px;
+      transition: opacity 0.65s var(--ease), visibility 0.65s var(--ease);
     }
 
     .loader.is-done {
@@ -103,23 +98,18 @@
       pointer-events: none;
     }
 
-    .loader-mark {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--rose);
-    }
-
-    .loader-mark svg {
-      width: 48px;
-      height: 48px;
-      filter: drop-shadow(0 0 18px var(--rose-glow));
+    .loader-word {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--paper);
     }
 
     .loader-bar-wrap {
-      width: min(240px, 60vw);
-      height: 2px;
-      border-radius: 999px;
+      width: min(200px, 55vw);
+      height: 1px;
       background: var(--rule);
       position: relative;
       overflow: hidden;
@@ -129,8 +119,7 @@
       position: absolute;
       inset: 0 auto 0 0;
       width: 0%;
-      background: linear-gradient(90deg, var(--rose), var(--amber));
-      box-shadow: 0 0 12px var(--rose-glow);
+      background: var(--paper);
       transition: width 0.12s linear;
     }
 
@@ -138,7 +127,6 @@
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
       letter-spacing: 0.2em;
-      text-transform: uppercase;
       color: var(--mist);
     }
 
@@ -154,7 +142,7 @@
       width: 100%;
       height: 100svh;
       overflow: hidden;
-      background: #07080d;
+      background: var(--ink);
     }
 
     /* ================= VIDEO STAGE LAYER ================= */
@@ -163,7 +151,7 @@
       inset: 0;
       clip-path: inset(var(--inset) 0 var(--inset) 0);
       will-change: clip-path;
-      background: #05060a;
+      background: #06070a;
     }
 
     .video-stack {
@@ -171,7 +159,7 @@
       inset: 0;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 50% 50%, oklch(0.2 0.04 355 / 0.18), #05060a 72%);
+      background: #06070a;
     }
 
     .demo-video {
@@ -181,7 +169,7 @@
       height: 100%;
       object-fit: contain;
       opacity: 0;
-      transition: opacity 0.6s var(--ease);
+      transition: opacity 0.65s var(--ease);
       pointer-events: none;
     }
 
@@ -189,22 +177,22 @@
       opacity: 1;
     }
 
-    /* Corner contrast scrims (strictly localized, zero grain) */
+    /* Soft localized edge scrims (no harsh shapes, no grain) */
     .scrim-left,
     .scrim-right {
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.55s var(--ease);
+      transition: opacity 0.6s var(--ease);
     }
 
     .scrim-left {
-      background: radial-gradient(circle at 12% 88%, oklch(0.08 0.014 265 / 0.92) 0%, oklch(0.08 0.014 265 / 0.6) 32%, transparent 62%);
+      background: linear-gradient(15deg, rgba(6, 7, 10, 0.86) 0%, rgba(6, 7, 10, 0.45) 28%, transparent 55%);
     }
 
     .scrim-right {
-      background: radial-gradient(circle at 88% 16%, oklch(0.08 0.014 265 / 0.92) 0%, oklch(0.08 0.014 265 / 0.6) 32%, transparent 62%);
+      background: linear-gradient(195deg, rgba(6, 7, 10, 0.86) 0%, rgba(6, 7, 10, 0.45) 28%, transparent 55%);
     }
 
     .scrim-left.is-on,
@@ -217,10 +205,10 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(to bottom, oklch(0.08 0.014 265 / 0.62) 0%, transparent 14%, transparent 84%, oklch(0.08 0.014 265 / 0.68) 100%);
+        linear-gradient(to bottom, rgba(6, 7, 10, 0.55) 0%, transparent 13%, transparent 86%, rgba(6, 7, 10, 0.6) 100%);
     }
 
-    /* ================= SOUNDWAVE APERTURE SLIT ================= */
+    /* ================= CLEAN APERTURE SLIT ================= */
     .slit-edges {
       position: absolute;
       inset: 0;
@@ -235,8 +223,7 @@
       left: 0;
       right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent 2%, var(--rose) 22%, var(--paper) 50%, var(--amber) 78%, transparent 98%);
-      box-shadow: 0 0 14px 1px var(--rose-glow), 0 0 28px var(--amber-glow);
+      background: linear-gradient(90deg, transparent 4%, rgba(243, 241, 236, 0.35) 24%, rgba(243, 241, 236, 0.9) 50%, rgba(243, 241, 236, 0.35) 76%, transparent 96%);
       will-change: transform;
     }
 
@@ -266,56 +253,41 @@
 
     .hero-kicker {
       position: absolute;
-      top: 16vh;
+      top: 17vh;
       left: var(--gutter);
-      max-width: 36ch;
-      font-size: clamp(14px, 1.35vw, 17px);
-      line-height: 1.55;
+      max-width: 28ch;
+      font-size: clamp(14px, 1.25vw, 16px);
+      line-height: 1.5;
       color: var(--mist);
     }
 
     .hero-kicker strong {
       display: block;
       color: var(--paper);
-      font-weight: 600;
       font-family: "Bricolage Grotesque", sans-serif;
-      font-size: clamp(17px, 1.8vw, 22px);
+      font-weight: 700;
+      font-size: clamp(18px, 1.8vw, 22px);
       letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
 
-    .hero-tag-wrap {
+    .hero-platform {
       position: absolute;
-      top: 16vh;
+      top: 17vh;
       right: var(--gutter);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
       text-align: right;
-    }
-
-    .hero-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid oklch(0.73 0.18 355 / 0.4);
-      background: oklch(0.73 0.18 355 / 0.12);
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
+      line-height: 1.7;
       letter-spacing: 0.14em;
-      color: var(--rose);
       text-transform: uppercase;
+      color: var(--mist);
     }
 
-    .hero-ver {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      color: var(--mist);
-      text-transform: uppercase;
+    .hero-platform strong {
+      display: block;
+      color: var(--paper);
+      font-weight: 500;
     }
 
     .hero-title-wrap {
@@ -352,7 +324,7 @@
     .hero-title-half--bottom {
       position: absolute;
       inset: 0;
-      color: var(--mist);
+      color: rgba(243, 241, 236, 0.66);
       clip-path: inset(56% 0 0 0);
       transform: translate3d(0, calc(var(--band) * 0.5 - 4px), 0);
     }
@@ -372,7 +344,7 @@
     }
 
     .hero-cue-line {
-      width: 56px;
+      width: 48px;
       height: 1px;
       background: var(--rule);
       position: relative;
@@ -386,8 +358,7 @@
       left: -40%;
       width: 40%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, var(--rose), var(--amber));
-      box-shadow: 0 0 8px var(--rose-glow);
+      background: var(--paper);
       animation: cue-sweep 2s var(--ease) infinite;
     }
 
@@ -409,42 +380,29 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .hero-download-inline {
+    .hero-download-link {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid oklch(0.73 0.18 355 / 0.55);
-      background: oklch(0.14 0.015 265 / 0.8);
-      backdrop-filter: blur(8px);
+      padding: 4px 0;
       color: var(--paper);
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+      border-bottom: 1px solid var(--rule);
+      transition: border-color 0.25s var(--ease), opacity 0.25s var(--ease);
     }
 
-    .hero-download-inline:hover {
-      border-color: var(--rose);
-      background: oklch(0.73 0.18 355 / 0.18);
-      transform: translateY(-1px);
+    .hero-download-link:hover {
+      border-color: var(--paper);
     }
 
-    .hero-download-inline .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--rose);
-      box-shadow: 0 0 8px var(--rose-glow);
-    }
-
-    /* ================= HUD ================= */
+    /* ================= HUD (BORDERLESS EDITORIAL) ================= */
     .hud {
       position: absolute;
       inset: 0;
@@ -459,93 +417,86 @@
 
     .hud-tl {
       position: absolute;
-      top: max(16px, 2.8vh);
+      top: max(18px, 3vh);
       left: var(--gutter);
-      display: flex;
-      align-items: center;
-      gap: 10px;
       pointer-events: auto;
     }
 
     .hud-brand {
       display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 12px 6px 8px;
-      border-radius: 999px;
-      background: oklch(0.12 0.014 265 / 0.65);
-      border: 1px solid var(--rule);
-      backdrop-filter: blur(10px);
+      align-items: baseline;
+      gap: 10px;
       color: var(--paper);
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      opacity: 0.92;
+      transition: opacity 0.25s var(--ease);
     }
 
-    .hud-brand svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--rose);
+    .hud-brand:hover {
+      opacity: 1;
+    }
+
+    .hud-brand-ver {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--mist);
     }
 
     .hud-tr {
       position: absolute;
-      top: max(16px, 2.8vh);
+      top: max(18px, 3vh);
       right: var(--gutter);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 22px;
       pointer-events: auto;
     }
 
-    .hud-sound-btn,
-    .hud-dl-btn {
+    .hud-action {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--rule);
-      background: oklch(0.12 0.014 265 / 0.72);
-      backdrop-filter: blur(10px);
-      color: var(--paper);
+      padding: 2px 0;
+      color: var(--mist);
       font-size: 11px;
-      letter-spacing: 0.1em;
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+      letter-spacing: 0.14em;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
 
-    .hud-sound-btn:hover,
-    .hud-dl-btn:hover {
-      border-color: var(--rose);
-      background: oklch(0.73 0.18 355 / 0.14);
+    .hud-action:hover {
+      color: var(--paper);
+      border-color: var(--rule);
     }
 
-    .hud-sound-btn.is-unmuted {
-      border-color: var(--amber);
-      color: var(--amber);
+    .hud-action.is-active {
+      color: var(--paper);
+      border-color: var(--paper);
     }
 
-    .hud-dl-btn svg,
-    .hud-sound-btn svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
+    .hud-action--dl {
+      color: var(--paper);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .hud-dl-btn svg {
-      stroke: var(--rose);
+    .hud-action--dl:hover {
+      border-color: var(--paper);
     }
 
     .hud-bl {
       position: absolute;
-      bottom: max(16px, 2.8vh);
+      bottom: max(18px, 3vh);
       left: var(--gutter);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       font-variant-numeric: tabular-nums;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: oklch(0.1 0.014 265 / 0.65);
-      border: 1px solid var(--rule);
-      backdrop-filter: blur(8px);
     }
 
     .hud-tc {
@@ -559,30 +510,19 @@
 
     .hud-br {
       position: absolute;
-      bottom: max(16px, 2.8vh);
+      bottom: max(18px, 3vh);
       right: var(--gutter);
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: oklch(0.1 0.014 265 / 0.65);
-      border: 1px solid var(--rule);
-      backdrop-filter: blur(8px);
     }
 
     .hud-cam-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--rose);
-      box-shadow: 0 0 10px var(--rose-glow);
-      transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
-    }
-
-    .hud-cam-dot.is-b {
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan-glow);
+      background: var(--stage-color, var(--accent));
+      transition: background 0.45s var(--ease);
     }
 
     .hud-cam-label {
@@ -595,7 +535,7 @@
       right: var(--gutter);
       top: 50%;
       transform: translateY(-50%);
-      height: 32vh;
+      height: 30vh;
       z-index: 14;
       display: flex;
       flex-direction: column;
@@ -607,49 +547,40 @@
     .rail-tick {
       display: flex;
       align-items: center;
-      gap: 26px;
-      padding: 5px 0 5px 14px;
+      gap: 24px;
+      padding: 5px 0 5px 12px;
       cursor: pointer;
     }
 
     .rail-tick-line {
-      width: 14px;
-      height: 2px;
-      border-radius: 1px;
-      background: var(--rose);
-      opacity: 0.38;
+      width: 12px;
+      height: 1.5px;
+      background: var(--tick-color, var(--paper));
+      opacity: 0.3;
       transform-origin: right center;
-      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), box-shadow 0.35s var(--ease);
-    }
-
-    .rail-tick.is-b .rail-tick-line {
-      background: var(--cyan);
+      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
     }
 
     .rail-tick.is-active .rail-tick-line {
-      transform: scaleX(2.6);
+      transform: scaleX(2.4);
       opacity: 1;
-      box-shadow: 0 0 10px var(--rose-glow);
-    }
-
-    .rail-tick.is-b.is-active .rail-tick-line {
-      box-shadow: 0 0 10px var(--cyan-glow);
     }
 
     .rail-tick-num {
       font-family: "IBM Plex Mono", monospace;
       font-size: 9px;
-      color: var(--paper);
+      color: var(--mist);
       opacity: 0;
       transition: opacity 0.25s var(--ease);
     }
 
     .rail-tick:hover .rail-tick-num,
     .rail-tick.is-active .rail-tick-num {
-      opacity: 0.9;
+      opacity: 0.88;
+      color: var(--tick-color, var(--paper));
     }
 
-    /* ================= CAPTIONS (7 REAL VIDEO STAGES) ================= */
+    /* ================= CAPTIONS (NAKED EDITORIAL, MATCHING VIDEO COLORS) ================= */
     .captions {
       position: absolute;
       inset: 0;
@@ -661,7 +592,7 @@
       position: absolute;
       display: flex;
       align-items: flex-start;
-      gap: clamp(14px, 2.5vw, 28px);
+      gap: clamp(16px, 2.6vw, 30px);
       opacity: 0;
       filter: blur(8px);
       transition: opacity 0.45s var(--ease), filter 0.45s var(--ease);
@@ -670,16 +601,16 @@
 
     .caption.is-left {
       left: var(--gutter);
-      bottom: 10vh;
-      max-width: min(470px, calc(100vw - 2 * var(--gutter)));
+      bottom: 10.5vh;
+      max-width: min(460px, calc(100vw - 2 * var(--gutter)));
     }
 
     .caption.is-right {
-      right: calc(var(--gutter) + 48px);
+      right: calc(var(--gutter) + 42px);
       top: 10.5vh;
       flex-direction: row-reverse;
       text-align: right;
-      max-width: min(440px, calc(100vw - 2 * var(--gutter) - 48px));
+      max-width: min(430px, calc(100vw - 2 * var(--gutter) - 42px));
     }
 
     .caption.is-on {
@@ -692,28 +623,18 @@
       flex-shrink: 0;
       transform: translate3d(0, var(--drift, 0px), 0);
       will-change: transform;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
     }
 
     .cap-num {
       font-family: "Bricolage Grotesque", sans-serif;
       font-weight: 800;
-      font-size: clamp(38px, 6.5vh, 74px);
-      line-height: 0.95;
+      font-size: clamp(36px, 6.2vh, 72px);
+      line-height: 0.92;
       letter-spacing: -0.04em;
-      color: var(--rose);
-      text-shadow: 0 0 24px var(--rose-glow);
+      color: var(--cap-color);
       clip-path: inset(0 0 100% 0);
       transition: clip-path 0s;
       user-select: none;
-    }
-
-    .caption.is-right .cap-num {
-      color: var(--cyan);
-      text-shadow: 0 0 24px var(--cyan-glow);
     }
 
     .caption.is-on .cap-num {
@@ -721,26 +642,10 @@
       transition: clip-path 1s var(--ease);
     }
 
-    .cap-shortcut {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      padding: 3px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--rule);
-      background: oklch(0.12 0.014 265 / 0.8);
-      color: var(--mist);
-      letter-spacing: 0.08em;
-    }
-
     .cap-body {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 16px 20px;
-      border-radius: 18px;
-      background: oklch(0.1 0.014 265 / 0.72);
-      border: 1px solid var(--rule);
-      backdrop-filter: blur(12px);
     }
 
     .caption.is-right .cap-body {
@@ -754,21 +659,17 @@
       text-transform: uppercase;
       color: var(--mist);
       opacity: 0;
-      transform: translate3d(-28px, 0, 0);
+      transform: translate3d(-24px, 0, 0);
       transition: none;
     }
 
     .caption.is-right .cap-shot {
-      transform: translate3d(28px, 0, 0);
+      transform: translate3d(24px, 0, 0);
     }
 
     .cap-shot b {
-      color: var(--rose);
+      color: var(--cap-color);
       font-weight: 500;
-    }
-
-    .caption.is-right .cap-shot b {
-      color: var(--cyan);
     }
 
     .caption.is-on .cap-shot {
@@ -778,18 +679,15 @@
     }
 
     .cap-rule {
-      width: min(190px, 38vw);
+      width: min(170px, 34vw);
       height: 1px;
-      background: var(--rose);
-      box-shadow: 0 0 10px var(--rose-glow);
+      background: var(--cap-color);
       transform-origin: left center;
       transform: scaleX(0);
       transition: none;
     }
 
     .caption.is-right .cap-rule {
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan-glow);
       transform-origin: right center;
     }
 
@@ -801,22 +699,22 @@
     .cap-title {
       font-family: "Bricolage Grotesque", sans-serif;
       font-weight: 800;
-      font-size: clamp(28px, 3.6vw, 52px);
-      line-height: 1.06;
+      font-size: clamp(28px, 3.8vw, 56px);
+      line-height: 1.04;
       letter-spacing: -0.03em;
       color: var(--paper);
       display: flex;
       flex-wrap: wrap;
-      gap: 0 0.28em;
+      gap: 0 0.26em;
+    }
+
+    .caption.is-right .cap-title {
+      justify-content: flex-end;
     }
 
     .cap-word {
       display: inline-flex;
       white-space: nowrap;
-    }
-
-    .caption.is-right .cap-title {
-      justify-content: flex-end;
     }
 
     .cap-letter-wrap {
@@ -833,7 +731,7 @@
 
     .caption.is-on .cap-letter {
       transform: translate3d(0, 0%, 0);
-      transition: transform 0.7s var(--ease) calc(120ms + var(--i) * 28ms);
+      transition: transform 0.7s var(--ease) calc(120ms + var(--i) * 26ms);
     }
 
     .cap-gloss {
@@ -841,15 +739,14 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--rose);
+      color: var(--cap-color);
       opacity: 0;
-      transform: translate3d(-28px, 0, 0);
+      transform: translate3d(-24px, 0, 0);
       transition: none;
     }
 
     .caption.is-right .cap-gloss {
-      color: var(--cyan);
-      transform: translate3d(28px, 0, 0);
+      transform: translate3d(24px, 0, 0);
     }
 
     .caption.is-on .cap-gloss {
@@ -860,25 +757,25 @@
 
     .cap-line {
       max-width: 34ch;
-      font-size: clamp(14px, 1.2vw, 16px);
-      line-height: 1.5;
-      color: var(--paper);
+      font-size: clamp(14px, 1.15vw, 15.5px);
+      line-height: 1.55;
+      color: rgba(243, 241, 236, 0.88);
       opacity: 0;
-      transform: translate3d(-28px, 0, 0);
+      transform: translate3d(-24px, 0, 0);
       transition: none;
     }
 
     .caption.is-right .cap-line {
-      transform: translate3d(28px, 0, 0);
+      transform: translate3d(24px, 0, 0);
     }
 
     .caption.is-on .cap-line {
-      opacity: 0.92;
+      opacity: 1;
       transform: translate3d(0, 0, 0);
       transition: transform 0.75s var(--ease) 0.4s, opacity 0.75s var(--ease) 0.4s;
     }
 
-    /* ================= OUTRO / FINAL DOWNLOAD STAGE ================= */
+    /* ================= OUTRO / DOWNLOAD ================= */
     .outro {
       position: absolute;
       inset: 0;
@@ -899,43 +796,22 @@
       pointer-events: auto;
     }
 
-    .outro-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      border: 1px solid oklch(0.73 0.18 355 / 0.4);
-      background: oklch(0.73 0.18 355 / 0.1);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 36px var(--rose-glow);
-    }
-
-    .outro-icon svg {
-      width: 32px;
-      height: 32px;
-    }
-
     .outro-title {
       font-family: "Bricolage Grotesque", sans-serif;
       font-weight: 800;
-      font-size: clamp(34px, 5vw, 60px);
+      font-size: clamp(34px, 5vw, 62px);
       letter-spacing: -0.03em;
       color: var(--paper);
+      max-width: 18ch;
+      line-height: 1.08;
     }
 
     .outro-sub {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
-      letter-spacing: 0.3em;
+      font-size: 11px;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--rose);
-    }
-
-    .outro-credit {
-      font-size: 14px;
       color: var(--mist);
-      max-width: 52ch;
-      line-height: 1.6;
     }
 
     .outro-actions {
@@ -944,52 +820,45 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 8px;
-      max-width: 720px;
+      margin-top: 10px;
     }
 
-    .pill-primary {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 13px 26px;
+      padding: 14px 28px;
       border-radius: 999px;
       background: var(--paper);
       color: var(--ink);
       font-family: "IBM Plex Mono", monospace;
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      letter-spacing: 0.06em;
+      transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
     }
 
-    .pill-primary:hover {
-      background: var(--rose);
-      color: #07080d;
+    .btn-primary:hover {
+      opacity: 0.92;
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px var(--rose-glow);
     }
 
-    .pill-secondary {
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 13px 22px;
       border-radius: 999px;
       border: 1px solid var(--rule);
-      background: oklch(0.16 0.015 265 / 0.78);
       color: var(--paper);
       font-family: "IBM Plex Mono", monospace;
       font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+      letter-spacing: 0.06em;
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
     }
 
-    .pill-secondary:hover {
-      border-color: var(--rose);
-      background: oklch(0.73 0.18 355 / 0.14);
+    .btn-secondary:hover {
+      border-color: var(--paper);
       transform: translateY(-2px);
     }
 
@@ -998,7 +867,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
       margin-top: 8px;
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
@@ -1006,17 +875,18 @@
       color: var(--mist);
     }
 
-    .outro-sublinks a:hover {
-      color: var(--rose);
+    .outro-sublinks a:hover,
+    .outro-sublinks button:hover {
+      color: var(--paper);
     }
 
-    /* ================= DOWNLOAD MODAL ================= */
+    /* ================= DOWNLOAD MODAL (CLEAN FLAT) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: oklch(0.06 0.014 265 / 0.84);
-      backdrop-filter: blur(14px);
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1024,7 +894,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+      transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
     }
 
     .modal-backdrop.is-open {
@@ -1035,69 +905,53 @@
 
     .modal-card {
       width: 100%;
-      max-width: 560px;
-      border-radius: 24px;
-      background: oklch(0.14 0.014 265 / 0.96);
+      max-width: 540px;
+      border-radius: 20px;
+      background: #101218;
       border: 1px solid var(--rule);
-      padding: clamp(22px, 4vw, 34px);
+      padding: clamp(24px, 4vw, 34px);
       position: relative;
-      transform: translateY(12px) scale(0.98);
-      transition: transform 0.35s var(--ease);
-      box-shadow: 0 30px 90px oklch(0.04 0.01 265 / 0.9);
+      transform: translateY(10px);
+      transition: transform 0.3s var(--ease);
     }
 
     .modal-backdrop.is-open .modal-card {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     .modal-close {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--rule);
+      top: 20px;
+      right: 20px;
+      width: 30px;
+      height: 30px;
       display: grid;
       place-items: center;
       color: var(--mist);
       font-family: "IBM Plex Mono", monospace;
-      font-size: 14px;
-      transition: border-color 0.2s, color 0.2s;
+      font-size: 16px;
+      transition: color 0.2s;
     }
 
     .modal-close:hover {
-      border-color: var(--rose);
       color: var(--paper);
     }
 
     .modal-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--rose);
-      margin-bottom: 8px;
-    }
-
-    .modal-tag::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--rose);
-      box-shadow: 0 0 8px var(--rose-glow);
+      color: var(--mist);
+      margin-bottom: 6px;
     }
 
     .modal-title {
       font-family: "Bricolage Grotesque", sans-serif;
       font-weight: 800;
-      font-size: clamp(24px, 3.6vw, 32px);
+      font-size: clamp(22px, 3.4vw, 30px);
       color: var(--paper);
-      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
     .modal-sub {
@@ -1108,10 +962,10 @@
     }
 
     .modal-list {
-      margin-top: 20px;
+      margin-top: 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      border-top: 1px solid var(--rule);
     }
 
     .dl-row {
@@ -1119,22 +973,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--rule);
-      background: oklch(0.18 0.015 265 / 0.65);
-      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--rule);
+      transition: opacity 0.2s ease, padding-left 0.2s var(--ease);
     }
 
     .dl-row:hover {
-      border-color: var(--rose);
-      background: oklch(0.73 0.18 355 / 0.1);
-      transform: translateY(-1px);
-    }
-
-    .dl-row--featured {
-      border-color: oklch(0.73 0.18 355 / 0.5);
-      background: oklch(0.73 0.18 355 / 0.08);
+      padding-left: 10px;
     }
 
     .dl-row-name {
@@ -1144,17 +989,13 @@
       color: var(--paper);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .dl-badge {
+    .dl-tag {
       font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--rose);
-      color: #07080d;
-      font-weight: 600;
+      color: var(--mist);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -1172,19 +1013,25 @@
       flex-shrink: 0;
     }
 
-    .modal-changelog {
+    .modal-footer {
       margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      line-height: 1.65;
       color: var(--mist);
     }
 
-    .modal-changelog strong {
+    .modal-footer a {
       color: var(--paper);
-      font-weight: 500;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .modal-footer a:hover {
+      border-color: var(--paper);
     }
 
     /* ================= RESPONSIVE (<720px) ================= */
@@ -1195,7 +1042,7 @@
         display: none;
       }
 
-      .hero-tag-wrap {
+      .hero-platform {
         top: auto;
         bottom: 24vh;
         right: var(--gutter);
@@ -1211,7 +1058,7 @@
       .caption.is-right {
         left: var(--gutter);
         right: var(--gutter);
-        top: 11vh;
+        top: 10vh;
         max-width: none;
       }
 
@@ -1219,20 +1066,12 @@
         font-size: 38px;
       }
 
-      .cap-body {
-        padding: 12px 14px;
-      }
-
       .cap-line {
         font-size: 14px;
       }
 
       .cap-title {
-        font-size: clamp(26px, 8vw, 44px);
-      }
-
-      .hud-sound-btn span {
-        display: none;
+        font-size: clamp(26px, 7.8vw, 42px);
       }
     }
 
@@ -1256,50 +1095,43 @@
 </head>
 <body>
 
-  <!-- Loader -->
-  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading Lyriic showcase">
-    <div class="loader-mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none">
-        <path d="M5 16C5 16 8.5 6 12.5 6C16.5 6 15.5 26 19.5 26C23.5 26 27 16 27 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
+  <!-- Minimal Loader -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading Lyriic">
+    <div class="loader-word">Lyriic</div>
     <div class="loader-bar-wrap">
       <div id="loader-bar" class="loader-bar"></div>
     </div>
-    <div id="loader-count" class="loader-count">LOADING STAGE · 000 / 100</div>
+    <div id="loader-count" class="loader-count">000 / 100</div>
   </div>
 
   <!-- Main Scroll Track -->
   <main class="track" id="track">
     <div class="stage" id="stage">
 
-      <!-- Real Lyriic Recording Stage clipped by soundwave slit -->
+      <!-- Real Screen Recording Stage -->
       <div class="film-layer" id="film-layer">
-        <div class="video-stack" id="video-stack" role="region" aria-label="Real screen recordings of Lyriic v1.0.3 lyric stages"></div>
+        <div class="video-stack" id="video-stack" role="region" aria-label="Lyriic feature demos"></div>
         <div class="scrim-left" id="scrim-left" aria-hidden="true"></div>
         <div class="scrim-right" id="scrim-right" aria-hidden="true"></div>
         <div class="vignette" aria-hidden="true"></div>
       </div>
 
-      <!-- Soundwave Aperture Slit Edges -->
+      <!-- Thin Clean Slit Edges -->
       <div class="slit-edges" aria-hidden="true">
         <div class="slit-line slit-line--top"></div>
         <div class="slit-line slit-line--bottom"></div>
       </div>
 
-      <!-- Hero Sliced Lyrics Typography -->
+      <!-- Minimal Editorial Hero -->
       <section class="hero is-interactive" id="hero" aria-label="Lyriic Introduction">
         <p class="hero-kicker">
-          <strong>Lyrics that move with the beat.</strong>
-          Windows music player with 120 FPS kinetic lyrics, Comet &amp; CODE stages, Celestial orbits, and smoky glass.
+          <strong>Lyrics, in motion.</strong>
+          Built for desktop listening.
         </p>
 
-        <div class="hero-tag-wrap">
-          <div class="hero-note">
-            <span aria-hidden="true">♪</span>
-            <span>Synced Word-by-Word</span>
-          </div>
-          <span class="hero-ver">Release v1.0.3</span>
+        <div class="hero-platform">
+          <strong>Windows 10 &amp; 11</strong>
+          <span data-live-version>v1.0.3</span>
         </div>
 
         <div class="hero-title-wrap">
@@ -1311,55 +1143,38 @@
 
         <div class="hero-cue" aria-hidden="true">
           <span class="hero-cue-line"></span>
-          <span>Scroll to play</span>
+          <span>Scroll</span>
         </div>
 
         <div class="hero-meta">
-          <div>
-            <div>7 live lyric stages · 120 fps</div>
-            <div>Windows 10 &amp; 11 · v1.0.3</div>
-          </div>
-          <button type="button" class="hero-download-inline" data-open-download>
-            <span class="dot" aria-hidden="true"></span>
-            <span>Download Setup v1.0.3 &darr;</span>
+          <div>7 lyric stages · Local audio</div>
+          <button type="button" class="hero-download-link" data-open-download>
+            <span>Download for Windows &darr;</span>
           </button>
         </div>
       </section>
 
-      <!-- Player / Stage HUD -->
+      <!-- Borderless Editorial HUD -->
       <header class="hud">
         <div class="hud-tl">
-          <button type="button" class="hud-brand" id="hud-home" aria-label="Scroll back to top">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 12c0 0 2.5-7 5.5-7s2.5 14 5.5 14 5-7 5-7"/>
-            </svg>
-            <span>Lyriic · v1.0.3</span>
+          <button type="button" class="hud-brand" id="hud-home" aria-label="Back to top">
+            <span>Lyriic</span>
+            <span class="hud-brand-ver" data-live-version>v1.0.3</span>
           </button>
         </div>
 
         <div class="hud-tr">
-          <button type="button" class="hud-sound-btn" id="hud-sound-btn" aria-pressed="false" title="Toggle demo video audio">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <line x1="23" y1="9" x2="17" y2="15"/>
-              <line x1="17" y1="9" x2="23" y2="15"/>
-            </svg>
+          <button type="button" class="hud-action" id="hud-sound-btn" aria-pressed="false" title="Toggle audio">
             <span id="hud-sound-label">Sound Off</span>
           </button>
-
-          <button type="button" class="hud-dl-btn" data-open-download>
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>Download v1.0.3</span>
+          <button type="button" class="hud-action hud-action--dl" data-open-download>
+            <span>Download</span>
           </button>
         </div>
 
         <div class="hud-bl">
           <span class="hud-tc" id="hud-tc">00:00</span>
-          <span class="hud-fr" id="hud-fr">STAGE 01 / 07</span>
+          <span class="hud-fr" id="hud-fr">01 / 07</span>
         </div>
 
         <div class="hud-br">
@@ -1368,120 +1183,118 @@
         </div>
       </header>
 
-      <!-- Right Progress Rail (7 stages) -->
-      <nav class="rail" id="rail" aria-label="Lyric stage chapters"></nav>
+      <!-- Right Progress Rail -->
+      <nav class="rail" id="rail" aria-label="Stages"></nav>
 
-      <!-- 7 Alternating Chapters synced to the 7 real videos -->
+      <!-- 7 Color-Matched Stage Captions -->
       <section class="captions" id="captions" aria-label="Lyriic Stages"></section>
 
-      <!-- Outro / Final Download Stage -->
-      <section class="outro" id="outro" aria-label="Download Lyriic v1.0.3">
-        <div class="outro-icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M5 16C5 16 8.5 6 12.5 6C16.5 6 15.5 26 19.5 26C23.5 26 27 16 27 16" stroke="#fb6e90" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h2 class="outro-title">Ready to hear your screen move?</h2>
-        <div class="outro-sub">Lyriic · v1.0.3</div>
-        <p class="outro-credit">
-          Windows 10 &amp; 11 (64-bit) · 100% Local Audio (MP3, FLAC, WAV, AAC, OGG, M4A) · Zero Telemetry · Built-in Auto-Updater
-        </p>
+      <!-- Clean Outro / Live Auto-Synced Download -->
+      <section class="outro" id="outro" aria-label="Download Lyriic">
+        <h2 class="outro-title">Hear your screen move.</h2>
+        <div class="outro-sub">Windows 10 &amp; 11 · <span data-live-version>v1.0.3</span> · Local &amp; Private</div>
 
         <div class="outro-actions">
           <a
             href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-Setup-1.0.3.exe"
-            class="pill-primary"
+            class="btn-primary"
+            data-live-setup
             download
           >
-            Download Lyriic-Setup-1.0.3.exe &darr;
+            <span data-live-setup-label>Download Lyriic-Setup-1.0.3.exe</span> &darr;
           </a>
 
           <a
             href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-Portable.exe"
-            class="pill-secondary"
+            class="btn-secondary"
+            data-live-portable
             download
           >
-            Portable .exe (No Install)
+            Portable .exe
           </a>
-
-          <button type="button" class="pill-secondary" id="btn-replay">
-            Replay from top &uarr;
-          </button>
         </div>
 
         <div class="outro-sublinks">
-          <a href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-win.zip" download>Portable ZIP (136.1 MB)</a>
+          <a href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-win.zip" data-live-zip download>Portable ZIP</a>
           <span>·</span>
-          <a href="https://github.com/jeetron1x/lyriic/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer">v1.0.3 Release Notes</a>
+          <a href="https://github.com/jeetron1x/lyriic/releases/latest" target="_blank" rel="noopener noreferrer" data-live-release-url>Releases</a>
           <span>·</span>
-          <a href="https://github.com/jeetron1x/lyriic" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
-          <span>·</span>
-          <a href="https://github.com/jeetron1x/lyriic/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="https://github.com/jeetron1x/lyriic" target="_blank" rel="noopener noreferrer">GitHub</a>
           <span>·</span>
           <a href="https://instagram.com/jeetu.sfx" target="_blank" rel="noopener noreferrer">@jeetu.sfx</a>
           <span>·</span>
           <a href="https://www.linkedin.com/in/jeet-kumar-sarkar-329656418" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span>·</span>
+          <button type="button" id="btn-replay">Back to top &uarr;</button>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Quick Download Modal -->
+  <!-- Clean Flat Download Modal (Auto-Updated from GitHub Releases) -->
   <div class="modal-backdrop" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
     <div class="modal-card" id="modal-card">
       <button type="button" class="modal-close" id="modal-close" aria-label="Close download modal">&times;</button>
-      <div class="modal-tag">Official Release · v1.0.3</div>
-      <h2 class="modal-title" id="dl-modal-title">Download Lyriic for Windows</h2>
+      <div class="modal-tag">Latest GitHub Release · <span data-live-version>v1.0.3</span></div>
+      <h2 class="modal-title" id="dl-modal-title">Download Lyriic</h2>
       <p class="modal-sub">
-        Windows 10 &amp; 11 (64-bit). Free for personal playback with zero telemetry and built-in OTA updates.
+        Windows 10 &amp; 11 (64-bit). Automatically synced with the latest GitHub Release.
       </p>
 
       <div class="modal-list">
         <a
           href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-Setup-1.0.3.exe"
-          class="dl-row dl-row--featured"
+          class="dl-row"
+          data-live-setup
           download
         >
           <div>
             <div class="dl-row-name">
-              <span>Lyriic-Setup-1.0.3.exe</span>
-              <span class="dl-badge">Newest Setup</span>
+              <span data-live-setup-name>Lyriic-Setup-1.0.3.exe</span>
+              <span class="dl-tag">Installer</span>
             </div>
-            <div class="dl-row-desc">Windows NSIS installer with Start Menu shortcuts &amp; auto-updater</div>
+            <div class="dl-row-desc">Windows setup with Start Menu shortcuts and auto-updates</div>
           </div>
-          <span class="dl-row-size">105.6 MB</span>
+          <span class="dl-row-size" data-live-setup-size>105.6 MB</span>
         </a>
 
         <a
           href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-Portable.exe"
           class="dl-row"
+          data-live-portable
           download
         >
           <div>
-            <div class="dl-row-name">Lyriic-1.0.3-Portable.exe</div>
-            <div class="dl-row-desc">Single standalone executable — zero installation required</div>
+            <div class="dl-row-name">
+              <span data-live-portable-name>Lyriic-1.0.3-Portable.exe</span>
+              <span class="dl-tag">Standalone</span>
+            </div>
+            <div class="dl-row-desc">Single executable, zero installation required</div>
           </div>
-          <span class="dl-row-size">97.7 MB</span>
+          <span class="dl-row-size" data-live-portable-size>97.7 MB</span>
         </a>
 
         <a
           href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-win.zip"
           class="dl-row"
+          data-live-zip
           download
         >
           <div>
-            <div class="dl-row-name">Lyriic-1.0.3-win.zip</div>
-            <div class="dl-row-desc">Unpacked portable archive for USB drives or manual placement</div>
+            <div class="dl-row-name">
+              <span data-live-zip-name>Lyriic-1.0.3-win.zip</span>
+              <span class="dl-tag">Archive</span>
+            </div>
+            <div class="dl-row-desc">Unpacked portable folder in ZIP format</div>
           </div>
-          <span class="dl-row-size">136.1 MB</span>
+          <span class="dl-row-size" data-live-zip-size>136.1 MB</span>
         </a>
       </div>
 
-      <div class="modal-changelog">
-        <strong>What&rsquo;s new in v1.0.3:</strong> Comet Stage mode (<code>W</code>), macro 3D CODE IDE stage (<code>E</code>), Celestial constellation stage (<code>C</code>), instrumental break sync fix, and built-in OTA updates.
-        <br />
-        <a href="https://github.com/jeetron1x/lyriic/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer" style="color: var(--rose); text-decoration: underline; display: inline-block; margin-top: 6px;">
-          View full release assets on GitHub &rarr;
+      <div class="modal-footer">
+        <span data-live-sync-status>Live release: v1.0.3</span>
+        <a href="https://github.com/jeetron1x/lyriic/releases/latest" target="_blank" rel="noopener noreferrer" data-live-release-url>
+          All release assets &rarr;
         </a>
       </div>
     </div>
@@ -1494,88 +1307,212 @@
     (() => {
       'use strict';
 
+      const REPO = 'jeetron1x/lyriic';
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 7 Chapters mapped 1-to-1 to the 7 real Lyriic demo recordings
+      // 7 Stages matched 1-to-1 to the real videos AND their exact dominant colors
       const STAGES = [
         {
           id: '01',
           video: './demos/kinetic.mp4',
-          accent: 'A',
-          hudLabel: 'Kinetic Flow · Fullscreen',
+          color: '#e53e4e', // Crimson red halo & underline from kinetic.mp4
+          hudLabel: 'Kinetic Flow',
           side: 'left',
-          keyHint: 'KEY F',
+          meta: 'Fullscreen · Key F',
           title: 'Kinetic Flow',
-          gloss: '120 fps word-by-word · instrumental ···',
-          line: 'Spring-damped lyrics stay locked at 50vh with millisecond word highlights and pulsing break dots.'
+          gloss: 'Word-by-word motion',
+          line: 'Spring-damped lyrics centered at eye level with millisecond tracking and instrumental dots.'
         },
         {
           id: '02',
           video: './demos/comet.mp4',
-          accent: 'B',
-          hudLabel: 'Comet Stage · New in v1.0.3',
+          color: '#f06878', // Ruby star flare & shooting beam from comet.mp4
+          hudLabel: 'Comet Stage',
           side: 'right',
-          keyHint: 'KEY W',
-          title: 'Comet Stage',
-          gloss: 'star-split flare & shooting ribbon',
-          line: 'A luminous star flare glides across every sung phrase while shooting ribbons sweep across a midnight sky.'
+          meta: 'Lock-screen · Key W',
+          title: 'Comet',
+          gloss: 'Star flare & ribbon',
+          line: 'A light flare sweeps across every phrase while shooting ribbons cross a midnight canvas.'
         },
         {
           id: '03',
           video: './demos/celestial.mp4',
-          accent: 'A',
-          hudLabel: 'Celestial · Orbital Constellations',
+          color: '#38d2f0', // Electric cyan orbital curves & halo from celestial.mp4
+          hudLabel: 'Celestial Stage',
           side: 'left',
-          keyHint: 'KEY C',
+          meta: 'Orbital · Key C',
           title: 'Celestial',
-          gloss: 'rose-curve orbits & vinyl queue',
-          line: 'Words become star nodes along flowing orbital splines beside a spinning vinyl disc and radial queue wheel.'
+          gloss: 'Constellations & vinyl queue',
+          line: 'Words map onto orbital curves beside a spinning vinyl platter and radial track wheel.'
         },
         {
           id: '04',
           video: './demos/code.mp4',
-          accent: 'B',
-          hudLabel: 'CODE IDE · New in v1.0.3',
+          color: '#8ce07b', // Emerald/lime TypeScript syntax from code.mp4
+          hudLabel: 'CODE IDE',
           side: 'right',
-          keyHint: 'KEY E',
-          title: 'CODE IDE',
-          gloss: 'live-typed TypeScript lyrics',
-          line: 'A macro-angled 3D TypeScript editor types your song verse-by-verse using colors sampled from cover art.'
+          meta: 'Editor · Key E',
+          title: 'CODE',
+          gloss: 'Live-typed TypeScript',
+          line: 'A macro-angled TypeScript editor compiles each verse live using colors from cover art.'
         },
         {
           id: '05',
           video: './demos/spatial3d.mp4',
-          accent: 'A',
-          hudLabel: 'Spatial 3D · Perspective Wall',
+          color: '#e04e4e', // Warm crimson edge glow from spatial3d.mp4
+          hudLabel: 'Spatial 3D',
           side: 'left',
-          keyHint: 'STYLE 02',
+          meta: 'Perspective · Ambient Halo',
           title: 'Spatial 3D',
-          gloss: 'receding depth & ambient halo',
-          line: 'Verses tilt into a 3D perspective wall framed by audio-reactive edge lighting in 6 reactive modes.'
+          gloss: 'Layered lyric depth',
+          line: 'Surrounding verses recede into perspective depth inside an audio-reactive edge halo.'
         },
         {
           id: '06',
           video: './demos/minimal.mp4',
-          accent: 'B',
-          hudLabel: 'Minimal · Editorial Monochrome',
+          color: '#d95898', // Plum magenta rose glow from minimal.mp4
+          hudLabel: 'Minimal',
           side: 'right',
-          keyHint: 'STYLE 03',
+          meta: 'Monochrome · Clean Stage',
           title: 'Minimal',
-          gloss: 'clean typography · zero clutter',
-          line: 'Pure editorial lyric contrast paired with subtle album-palette edge lighting and zero cloud telemetry.'
+          gloss: 'Quiet editorial focus',
+          line: 'High-contrast typography without distractions, paired with subtle album-art lighting.'
         },
         {
           id: '07',
           video: './demos/dual.mp4',
-          accent: 'A',
-          hudLabel: 'Dual Cassette · Smoky Glass [T]',
+          color: '#d8927c', // Warm peach/terracotta glow from dual.mp4
+          hudLabel: 'Dual Cassette',
           side: 'left',
-          keyHint: 'KEY T',
+          meta: 'Cards · Overlay Key T',
           title: 'Dual Cassette',
-          gloss: 'active + up-next cards · local files',
-          line: 'Paired glass cards preview the next line. Drop in FLAC, WAV, MP3, AAC, OGG, or M4A—or press T to float.'
+          gloss: 'Active & up-next preview',
+          line: 'Paired glass cards preview the upcoming line. Drop in local folders or press T to float.'
         }
       ];
+
+      // Real-time GitHub Release Sync (automatically updates whenever a new setup exe is published on GitHub)
+      function applyReleaseData(data) {
+        if (!data || !data.tag) return;
+        const ver = data.tag.startsWith('v') ? data.tag : `v${data.tag}`;
+
+        document.querySelectorAll('[data-live-version]').forEach((el) => {
+          el.textContent = ver;
+        });
+
+        if (data.releaseUrl) {
+          document.querySelectorAll('[data-live-release-url]').forEach((el) => {
+            el.setAttribute('href', data.releaseUrl);
+          });
+        }
+
+        if (data.setup) {
+          document.querySelectorAll('[data-live-setup]').forEach((el) => el.setAttribute('href', data.setup.url));
+          document.querySelectorAll('[data-live-setup-name]').forEach((el) => (el.textContent = data.setup.name));
+          document.querySelectorAll('[data-live-setup-label]').forEach((el) => (el.textContent = `Download ${data.setup.name}`));
+          if (data.setup.size) {
+            document.querySelectorAll('[data-live-setup-size]').forEach((el) => (el.textContent = data.setup.size));
+          }
+        }
+
+        if (data.portable) {
+          document.querySelectorAll('[data-live-portable]').forEach((el) => el.setAttribute('href', data.portable.url));
+          document.querySelectorAll('[data-live-portable-name]').forEach((el) => (el.textContent = data.portable.name));
+          if (data.portable.size) {
+            document.querySelectorAll('[data-live-portable-size]').forEach((el) => (el.textContent = data.portable.size));
+          }
+        }
+
+        if (data.zip) {
+          document.querySelectorAll('[data-live-zip]').forEach((el) => el.setAttribute('href', data.zip.url));
+          document.querySelectorAll('[data-live-zip-name]').forEach((el) => (el.textContent = data.zip.name));
+          if (data.zip.size) {
+            document.querySelectorAll('[data-live-zip-size]').forEach((el) => (el.textContent = data.zip.size));
+          }
+        }
+
+        const statusEl = document.querySelector('[data-live-sync-status]');
+        if (statusEl) {
+          statusEl.textContent = `Synced live from GitHub (${ver})`;
+        }
+      }
+
+      async function syncLatestRelease() {
+        const CACHE_KEY = 'lyriic_latest_release_v2';
+        try {
+          const cached = sessionStorage.getItem(CACHE_KEY);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Date.now() - parsed.ts < 10 * 60 * 1000) {
+              applyReleaseData(parsed.payload);
+              return;
+            }
+          }
+        } catch {}
+
+        // 1. Primary live sync via raw.githubusercontent.com (no API rate limits, zero 403s)
+        try {
+          const pkgRes = await fetch(`https://raw.githubusercontent.com/${REPO}/main/package.json`, { cache: 'no-store' });
+          if (pkgRes.ok) {
+            const pkg = await pkgRes.json();
+            if (pkg && pkg.version) {
+              const v = pkg.version;
+              const tag = `v${v}`;
+              const payload = {
+                tag,
+                releaseUrl: `https://github.com/${REPO}/releases/tag/${tag}`,
+                setup: {
+                  name: `Lyriic-Setup-${v}.exe`,
+                  url: `https://github.com/${REPO}/releases/download/${tag}/Lyriic-Setup-${v}.exe`,
+                  size: v === '1.0.3' ? '105.6 MB' : 'Windows Installer'
+                },
+                portable: {
+                  name: `Lyriic-${v}-Portable.exe`,
+                  url: `https://github.com/${REPO}/releases/download/${tag}/Lyriic-${v}-Portable.exe`,
+                  size: v === '1.0.3' ? '97.7 MB' : 'Standalone .exe'
+                },
+                zip: {
+                  name: `Lyriic-${v}-win.zip`,
+                  url: `https://github.com/${REPO}/releases/download/${tag}/Lyriic-${v}-win.zip`,
+                  size: v === '1.0.3' ? '136.1 MB' : 'Portable ZIP'
+                }
+              };
+              applyReleaseData(payload);
+              try {
+                sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), payload }));
+              } catch {}
+              return;
+            }
+          }
+        } catch {}
+
+        // 2. Fallback via GitHub Releases API
+        try {
+          const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (res.ok) {
+            const rel = await res.json();
+            const assets = Array.isArray(rel.assets) ? rel.assets : [];
+            const fmtSize = (bytes) => (bytes ? `${(bytes / 1048576).toFixed(1)} MB` : '');
+            const findAsset = (rx) => {
+              const a = assets.find((item) => rx.test(item.name));
+              return a ? { name: a.name, url: a.browser_download_url, size: fmtSize(a.size) } : null;
+            };
+            const payload = {
+              tag: rel.tag_name,
+              releaseUrl: rel.html_url,
+              setup: findAsset(/setup.*\.exe$/i),
+              portable: findAsset(/portable.*\.exe$/i),
+              zip: findAsset(/\.zip$/i)
+            };
+            applyReleaseData(payload);
+            try {
+              sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), payload }));
+            } catch {}
+          }
+        } catch {}
+      }
 
       // DOM refs
       const loaderEl = document.getElementById('loader');
@@ -1607,9 +1544,8 @@
       let activeStageIndex = -1;
       let isSoundOn = false;
 
-      // Build videos, rail ticks, and captions
+      // Build videos, rail ticks, and clean color-matched captions
       STAGES.forEach((st, idx) => {
-        // Real demo video element
         const vid = document.createElement('video');
         vid.src = st.video;
         vid.muted = true;
@@ -1621,19 +1557,19 @@
         videoStack.appendChild(vid);
         videoNodes.push(vid);
 
-        // Rail tick
         const tick = document.createElement('button');
         tick.type = 'button';
-        tick.className = `rail-tick ${st.accent === 'B' ? 'is-b' : ''}`;
-        tick.setAttribute('aria-label', `Jump to Stage ${st.id}: ${st.title}`);
+        tick.className = 'rail-tick';
+        tick.style.setProperty('--tick-color', st.color);
+        tick.setAttribute('aria-label', `Jump to ${st.title}`);
         tick.innerHTML = `<span class="rail-tick-num">${st.id}</span><span class="rail-tick-line"></span>`;
         tick.addEventListener('click', () => jumpToStage(idx));
         railEl.appendChild(tick);
         railNodes.push(tick);
 
-        // Caption card
         const cap = document.createElement('article');
         cap.className = `caption ${st.side === 'right' ? 'is-right' : 'is-left'}`;
+        cap.style.setProperty('--cap-color', st.color);
         cap.setAttribute('aria-hidden', 'true');
 
         let letterIdx = 0;
@@ -1654,10 +1590,9 @@
         cap.innerHTML = `
           <div class="cap-num-col" aria-hidden="true">
             <div class="cap-num">${st.id}</div>
-            <span class="cap-shortcut">${st.keyHint}</span>
           </div>
           <div class="cap-body">
-            <div class="cap-shot"><b>Stage ${st.id}</b> / 07 · ${st.hudLabel}</div>
+            <div class="cap-shot"><b>${st.id}</b> / 07 · ${st.meta}</div>
             <div class="cap-rule" aria-hidden="true"></div>
             <h2 class="cap-title" aria-label="${st.title}">${lettersHtml}</h2>
             <div class="cap-gloss">${st.gloss}</div>
@@ -1668,7 +1603,6 @@
         captionNodes.push(cap);
       });
 
-      // Math helpers
       const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
       const lerp = (a, b, t) => a + (b - a) * t;
       const smoothstep = (e0, e1, x) => {
@@ -1682,7 +1616,6 @@
         vh = window.innerHeight;
       });
 
-      // Switch active playing video cleanly
       function setActiveVideo(idx) {
         if (idx === activeStageIndex) return;
         activeStageIndex = idx;
@@ -1704,29 +1637,18 @@
         });
       }
 
-      // Sound toggle button
-      function updateSoundButtonUI() {
-        hudSoundBtn.classList.toggle('is-unmuted', isSoundOn);
-        hudSoundBtn.setAttribute('aria-pressed', String(isSoundOn));
-        hudSoundLabel.textContent = isSoundOn ? 'Sound On' : 'Sound Off';
-        hudSoundBtn.querySelector('svg').innerHTML = isSoundOn
-          ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
-          : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
-      }
-
       hudSoundBtn.addEventListener('click', () => {
         isSoundOn = !isSoundOn;
-        updateSoundButtonUI();
+        hudSoundBtn.classList.toggle('is-active', isSoundOn);
+        hudSoundBtn.setAttribute('aria-pressed', String(isSoundOn));
+        hudSoundLabel.textContent = isSoundOn ? 'Sound On' : 'Sound Off';
         if (activeStageIndex >= 0 && videoNodes[activeStageIndex]) {
           const vid = videoNodes[activeStageIndex];
           vid.muted = !isSoundOn;
-          if (isSoundOn) {
-            vid.play().catch(() => {});
-          }
+          if (isSoundOn) vid.play().catch(() => {});
         }
       });
 
-      // Scroll & Lenis setup
       let lenis = null;
       let isReady = false;
       let scrollVelocity = 0;
@@ -1747,18 +1669,17 @@
         });
       }
 
-      // Loader: wait for first video metadata (or max 1.2s) then open stage
       function runLoader() {
         const firstVid = videoNodes[0];
         let done = false;
         const start = performance.now();
-        const maxWait = reducedMotion ? 0 : 900;
+        const maxWait = reducedMotion ? 0 : 800;
 
         const finish = () => {
           if (done) return;
           done = true;
           loaderBar.style.width = '100%';
-          loaderCount.textContent = 'LOADING STAGE · 100 / 100';
+          loaderCount.textContent = '100 / 100';
           isReady = true;
           loaderEl.classList.add('is-done');
           if (lenis) lenis.start();
@@ -1767,7 +1688,7 @@
 
         if (firstVid) {
           firstVid.addEventListener('loadeddata', () => {
-            if (performance.now() - start > 350) finish();
+            if (performance.now() - start > 300) finish();
           }, { once: true });
         }
 
@@ -1776,7 +1697,7 @@
           const t = maxWait === 0 ? 1 : Math.min(1, (now - start) / maxWait);
           const pct = Math.round(t * 100);
           loaderBar.style.width = `${pct}%`;
-          loaderCount.textContent = `LOADING STAGE · ${String(pct).padStart(3, '0')} / 100`;
+          loaderCount.textContent = `${String(pct).padStart(3, '0')} / 100`;
           if (t < 1) {
             requestAnimationFrame(tick);
           } else {
@@ -1810,7 +1731,7 @@
         if (lenis) lenis.stop();
         const startY = window.scrollY;
         const startTime = performance.now();
-        const duration = 2600;
+        const duration = 2400;
 
         function step(now) {
           const t = clamp((now - startTime) / duration, 0, 1);
@@ -1831,7 +1752,6 @@
         else window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
       });
 
-      // Download modal bindings
       function openModal() {
         modalBackdrop.classList.add('is-open');
         if (lenis) lenis.stop();
@@ -1861,22 +1781,19 @@
         return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
       }
 
-      // Main animation loop
       function loop(now) {
         if (lenis) lenis.raf(now);
 
         const curScrollY = window.scrollY;
-        if (!lenis) {
-          scrollVelocity = curScrollY - lastScrollY;
-        }
+        if (!lenis) scrollVelocity = curScrollY - lastScrollY;
         lastScrollY = curScrollY;
         smoothVelocity = lerp(smoothVelocity, scrollVelocity, 0.14);
-        const driftPx = clamp(smoothVelocity * -0.6, -48, 48);
+        const driftPx = clamp(smoothVelocity * -0.55, -42, 42);
 
         const p = getTrackProgress();
 
-        // 1. Soundwave Slit Aperture
-        const minBand = Math.max(14, vh * 0.026);
+        // Slit open & close
+        const minBand = Math.max(14, vh * 0.024);
         let band;
         if (p <= 0.004) {
           band = minBand;
@@ -1914,7 +1831,7 @@
         heroEl.classList.toggle('is-interactive', heroOpacity > 0.4);
         outroEl.classList.toggle('is-clickable', outroOpacity > 0.6);
 
-        // 2. Active Stage & Caption Visibility
+        // Active Stage & Captions
         let activeIdx = 0;
         let leftOn = false;
         let rightOn = false;
@@ -1949,9 +1866,7 @@
           });
         }
 
-        if (isReady) {
-          setActiveVideo(activeIdx);
-        }
+        if (isReady) setActiveVideo(activeIdx);
 
         scrimLeft.classList.toggle('is-on', leftOn);
         scrimRight.classList.toggle('is-on', rightOn);
@@ -1960,21 +1875,21 @@
           tick.classList.toggle('is-active', idx === activeIdx && p > 0.06 && p < 0.94);
         });
 
-        // 3. HUD Video Timecode & Stage Counter
+        // HUD updates with active video color
+        const curSt = STAGES[activeIdx];
         const activeVid = videoNodes[activeIdx];
         const curSec = activeVid ? activeVid.currentTime : 0;
         const durSec = activeVid && activeVid.duration ? activeVid.duration : 0;
         hudTc.textContent = durSec > 0 ? `${formatTime(curSec)} / ${formatTime(durSec)}` : formatTime(curSec);
-        hudFr.textContent = `STAGE ${STAGES[activeIdx].id} / 0${STAGES.length}`;
-
-        const curSt = STAGES[activeIdx];
-        hudCamDot.classList.toggle('is-b', curSt.accent === 'B');
+        hudFr.textContent = `${curSt.id} / 0${STAGES.length}`;
+        hudCamDot.style.setProperty('--stage-color', curSt.color);
         hudCamLabel.textContent = curSt.hudLabel;
 
         requestAnimationFrame(loop);
       }
 
       window.addEventListener('DOMContentLoaded', () => {
+        syncLatestRelease();
         initLenis();
         runLoader();
         requestAnimationFrame(loop);
