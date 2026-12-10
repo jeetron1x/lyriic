@@ -16,12 +16,12 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({ onOpenDownload }) =>
   const steps = [
     {
       num: '01',
-      title: 'Download Lyriic-1.0.2-Portable.exe',
+      title: 'Download Lyriic-1.0.3-Portable.exe',
       description:
         'Run directly with zero installation or grab the portable ZIP archive / setup installer from GitHub Releases.',
       cta: 'Direct Exe Download',
-      ctaUrl: 'https://github.com/jeetron1x/lyriic/releases/download/v1.0.2/Lyriic-1.0.2-Portable.exe',
-      portableUrl: 'https://github.com/jeetron1x/lyriic/releases/download/v1.0.2/Lyriic-1.0.2-win.zip',
+      ctaUrl: 'https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-Portable.exe',
+      portableUrl: 'https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-win.zip',
     },
     {
       num: '02',
@@ -150,7 +150,7 @@ export const InstallSteps: React.FC<InstallStepsProps> = ({ onOpenDownload }) =>
                         className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-secondary text-surface-2 text-xs font-bold hover:bg-white transition-all shadow-sm"
                       >
                         <Download className="w-4 h-4" />
-                        <span>Download Lyriic-1.0.2-Portable.exe</span>
+                        <span>Download Lyriic-1.0.3-Portable.exe</span>
                       </a>
                       <a
                         href={step.portableUrl}
