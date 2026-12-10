@@ -1,39 +1,2592 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth bg-neutral text-secondary antialiased selection:bg-primary-20 selection:text-primary-80">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary Meta Tags -->
-    <title>Lyriic — Windows Music Player with Kinetic Lyrics & Ambient Halo</title>
-    <meta name="title" content="Lyriic — Windows Music Player with Kinetic Lyrics & Ambient Halo" />
-    <meta name="description" content="Windows music player with kinetic word-by-word animated lyrics, audio-reactive ambient lighting, and a translucent smoky glass desktop overlay. Free and open source (MIT)." />
-    <meta name="keywords" content="Lyriic, Windows music player, kinetic lyrics, synchronized lyrics, audio-reactive ambient lighting, desktop overlay, open source music player, Electron, React" />
-    <meta name="author" content="Jeetron1x" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LYRIIC — v1.0.3 · Lyrics in One Breath</title>
+  <meta name="description" content="Lyriic v1.0.3 for Windows 10 & 11. 120 FPS kinetic word-by-word lyrics, Celestial constellations, Comet ribbons, CODE IDE stage, audio-reactive ambient halo, and translucent smoky glass overlay." />
+  <meta name="theme-color" content="#0f111a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jeetron1x.github.io/lyriic/" />
+  <meta property="og:title" content="LYRIIC — v1.0.3 · Windows Music Player" />
+  <meta property="og:description" content="Scroll-driven showcase for Lyriic v1.0.3. Kinetic lyrics, Celestial, Comet, CODE IDE stages, ambient edge lighting, and smoky glass overlay." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311131c'/%3E%3Cpath d='M7 16C7 16 9.5 8 13 8C16.5 8 15.5 24 19 24C22.5 24 25 16 25 16' stroke='%23fb6e90' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f5f2eb'/%3E%3C/svg%3E" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jeetron1x.github.io/lyriic/" />
-    <meta property="og:title" content="Lyriic — Windows Music Player with Kinetic Lyrics & Ambient Halo" />
-    <meta property="og:description" content="Windows music player with kinetic word-by-word animated lyrics, audio-reactive ambient lighting, and a translucent smoky glass desktop overlay. Free and open source (MIT)." />
-    <meta property="og:image" content="https://jeetron1x.github.io/lyriic/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E8%A9%9E%E5%8B%95%E6%98%9F%E5%BD%97%E7%AC%A6%E5%85%89%E7%A1%9D%E9%8F%A1%E8%94%B5%E9%9F%BF%E7%B5%82&display=block" rel="stylesheet" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://jeetron1x.github.io/lyriic/" />
-    <meta property="twitter:title" content="Lyriic — Windows Music Player with Kinetic Lyrics & Ambient Halo" />
-    <meta property="twitter:description" content="Windows music player with kinetic word-by-word animated lyrics, audio-reactive ambient lighting, and a translucent smoky glass desktop overlay. Free and open source (MIT)." />
-    <meta property="twitter:image" content="https://jeetron1x.github.io/lyriic/og-image.png" />
+  <style>
+    :root {
+      --ink: oklch(0.15 0.014 265);
+      --paper: oklch(0.95 0.012 85);
+      --mist: oklch(0.78 0.014 85);
+      --rule: oklch(0.95 0.012 85 / 0.22);
+      --ginkgo: oklch(0.83 0.14 86);
+      --ginkgo-glow: oklch(0.83 0.14 86 / 0.55);
+      --rose: oklch(0.74 0.17 355);
+      --rose-glow: oklch(0.74 0.17 355 / 0.55);
+      --wisteria: oklch(0.76 0.12 305);
+      --wisteria-glow: oklch(0.76 0.12 305 / 0.5);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --gutter: max(16px, 5vw, env(safe-area-inset-left));
 
-    <!-- Preconnect & Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  </head>
-  <body class="bg-neutral text-secondary min-h-screen overflow-x-hidden font-sans">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      --band: 18px;
+      --inset: 49vh;
+      --slit-alpha: 1;
+      --hero-opacity: 1;
+      --outro-opacity: 0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scrollbar-width: thin;
+      scrollbar-color: oklch(0.95 0.012 85 / 0.25) transparent;
+    }
+
+    body {
+      background: var(--ink);
+      color: var(--paper);
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--rose-glow);
+      color: var(--paper);
+    }
+
+    a, button {
+      color: inherit;
+      font: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--ginkgo);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ================= LOADER ================= */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.65s var(--ease), visibility 0.65s var(--ease);
+    }
+
+    .loader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-kanji {
+      font-family: "Yuji Boku", "Shippori Mincho", serif;
+      font-size: clamp(54px, 9vw, 88px);
+      line-height: 1;
+      color: var(--ginkgo);
+      text-shadow: 0 0 28px var(--ginkgo-glow);
+    }
+
+    .loader-bar-wrap {
+      width: min(240px, 60vw);
+      height: 1px;
+      background: var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--ginkgo));
+      box-shadow: 0 0 12px var(--ginkgo-glow);
+      transition: width 0.12s linear;
+    }
+
+    .loader-count {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--mist);
+    }
+
+    /* ================= TRACK & STICKY STAGE ================= */
+    .track {
+      position: relative;
+      height: 1250vh;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    /* ================= FILM / CANVAS LAYER ================= */
+    .film-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(var(--inset) 0 var(--inset) 0);
+      will-change: clip-path;
+      background: #08090f;
+    }
+
+    #stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scrim-left,
+    .scrim-right {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.55s var(--ease);
+    }
+
+    .scrim-left {
+      background: radial-gradient(circle at 12% 88%, oklch(0.11 0.015 265 / 0.88) 0%, oklch(0.11 0.015 265 / 0.52) 34%, transparent 66%);
+    }
+
+    .scrim-right {
+      background: radial-gradient(circle at 88% 16%, oklch(0.11 0.015 265 / 0.88) 0%, oklch(0.11 0.015 265 / 0.52) 34%, transparent 66%);
+    }
+
+    .scrim-left.is-on,
+    .scrim-right.is-on {
+      opacity: 1;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, oklch(0.1 0.014 265 / 0.65) 0%, transparent 18%, transparent 80%, oklch(0.1 0.014 265 / 0.72) 100%),
+        radial-gradient(ellipse at center, transparent 52%, oklch(0.09 0.014 265 / 0.68) 100%);
+    }
+
+    .grain {
+      position: absolute;
+      inset: -12px;
+      pointer-events: none;
+      opacity: 0.12;
+      mix-blend-mode: overlay;
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      animation: grain-jitter 1s steps(4, end) infinite;
+    }
+
+    @keyframes grain-jitter {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 3px); }
+      50% { transform: translate(3px, -4px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(2px, 4px); }
+    }
+
+    /* ================= BLADE / SLIT EDGES ================= */
+    .slit-edges {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: var(--slit-alpha);
+      will-change: opacity;
+    }
+
+    .slit-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 2%, var(--ginkgo) 22%, var(--paper) 50%, var(--ginkgo) 78%, transparent 98%);
+      box-shadow: 0 0 14px 1px var(--ginkgo-glow), 0 0 28px var(--rose-glow);
+      will-change: transform;
+    }
+
+    .slit-line--top {
+      top: 0;
+      transform: translate3d(0, var(--inset), 0);
+    }
+
+    .slit-line--bottom {
+      bottom: 0;
+      transform: translate3d(0, calc(var(--inset) * -1), 0);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: var(--hero-opacity);
+      will-change: opacity;
+    }
+
+    .hero.is-interactive {
+      pointer-events: auto;
+    }
+
+    .hero-kicker {
+      position: absolute;
+      top: 17vh;
+      left: var(--gutter);
+      max-width: 34ch;
+      font-size: clamp(14px, 1.35vw, 17px);
+      line-height: 1.55;
+      color: var(--mist);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-kicker strong {
+      display: block;
+      color: var(--paper);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .hero-kanji-wrap {
+      position: absolute;
+      top: 16vh;
+      right: var(--gutter);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-kanji {
+      writing-mode: vertical-rl;
+      font-family: "Yuji Boku", "Shippori Mincho", serif;
+      font-size: clamp(44px, 5.2vw, 72px);
+      line-height: 1;
+      color: var(--ginkgo);
+      text-shadow: 0 0 24px var(--ginkgo-glow);
+      user-select: none;
+    }
+
+    .hero-ver {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--mist);
+    }
+
+    .hero-title-wrap {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      position: relative;
+      font-family: "Shippori Mincho", serif;
+      font-weight: 800;
+      font-size: clamp(50px, 14.5vw, 250px);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-transform: uppercase;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .hero-title-half {
+      display: block;
+      will-change: transform;
+    }
+
+    .hero-title-half--top {
+      color: var(--paper);
+      clip-path: inset(0 0 44% 0);
+      transform: translate3d(0, calc(var(--band) * -0.5 + 4px), 0);
+    }
+
+    .hero-title-half--bottom {
+      position: absolute;
+      inset: 0;
+      color: var(--mist);
+      clip-path: inset(56% 0 0 0);
+      transform: translate3d(0, calc(var(--band) * 0.5 - 4px), 0);
+    }
+
+    .hero-cue {
+      position: absolute;
+      bottom: max(26px, 8vh);
+      left: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .hero-cue-line {
+      width: 56px;
+      height: 1px;
+      background: var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cue-line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--ginkgo), var(--paper));
+      box-shadow: 0 0 8px var(--ginkgo-glow);
+      animation: cue-sweep 2.1s var(--ease) infinite;
+    }
+
+    @keyframes cue-sweep {
+      0% { left: -45%; }
+      100% { left: 115%; }
+    }
+
+    .hero-meta {
+      position: absolute;
+      bottom: max(26px, 8vh);
+      right: var(--gutter);
+      text-align: right;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      line-height: 1.7;
+      letter-spacing: 0.14em;
+      color: var(--mist);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .hero-download-inline {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid oklch(0.83 0.14 86 / 0.55);
+      background: oklch(0.15 0.014 265 / 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--paper);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .hero-download-inline:hover {
+      border-color: var(--ginkgo);
+      background: oklch(0.83 0.14 86 / 0.14);
+      transform: translateY(-1px);
+    }
+
+    .hero-download-inline .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 8px var(--rose-glow);
+    }
+
+    /* ================= HUD ================= */
+    .hud {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .hud-tl {
+      position: absolute;
+      top: max(16px, 3vh);
+      left: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 10px 6px 0;
+      color: var(--paper);
+    }
+
+    .hud-brand-kanji {
+      font-family: "Yuji Boku", serif;
+      font-size: 17px;
+      color: var(--ginkgo);
+      line-height: 1;
+    }
+
+    .hud-tr {
+      position: absolute;
+      top: max(16px, 3vh);
+      right: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      pointer-events: auto;
+    }
+
+    .hud-spec {
+      color: var(--mist);
+    }
+
+    .hud-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: oklch(0.15 0.014 265 / 0.72);
+      backdrop-filter: blur(10px);
+      color: var(--paper);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
+    }
+
+    .hud-dl-btn:hover {
+      border-color: var(--rose);
+      background: oklch(0.74 0.17 355 / 0.14);
+      color: var(--paper);
+    }
+
+    .hud-dl-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--rose);
+    }
+
+    .hud-bl {
+      position: absolute;
+      bottom: max(16px, 3vh);
+      left: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-tc {
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .hud-fr {
+      color: var(--mist);
+    }
+
+    .hud-br {
+      position: absolute;
+      bottom: max(16px, 3vh);
+      right: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hud-cam-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ginkgo);
+      box-shadow: 0 0 10px var(--ginkgo-glow);
+      transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+
+    .hud-cam-dot.is-b {
+      background: var(--wisteria);
+      box-shadow: 0 0 10px var(--wisteria-glow);
+    }
+
+    .hud-cam-label {
+      color: var(--paper);
+    }
+
+    /* ================= PROGRESS RAIL ================= */
+    .rail {
+      position: absolute;
+      right: var(--gutter);
+      top: 50%;
+      transform: translateY(-50%);
+      height: 36vh;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: auto;
+    }
+
+    .rail-tick {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0 4px 14px;
+      cursor: pointer;
+    }
+
+    .rail-tick-line {
+      width: 14px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--ginkgo);
+      opacity: 0.35;
+      transform-origin: right center;
+      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .rail-tick.is-b .rail-tick-line {
+      background: var(--wisteria);
+    }
+
+    .rail-tick.is-active .rail-tick-line {
+      transform: scaleX(2.6);
+      opacity: 1;
+      box-shadow: 0 0 10px var(--ginkgo-glow);
+    }
+
+    .rail-tick.is-b.is-active .rail-tick-line {
+      box-shadow: 0 0 10px var(--wisteria-glow);
+    }
+
+    .rail-tick-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      color: var(--mist);
+      opacity: 0;
+      transition: opacity 0.25s var(--ease);
+    }
+
+    .rail-tick:hover .rail-tick-num,
+    .rail-tick.is-active .rail-tick-num {
+      opacity: 0.9;
+    }
+
+    /* ================= CAPTIONS (9 CHAPTERS) ================= */
+    .captions {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .caption {
+      position: absolute;
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(18px, 3vw, 34px);
+      opacity: 0;
+      filter: blur(8px);
+      transition: opacity 0.45s var(--ease), filter 0.45s var(--ease);
+      will-change: opacity, filter;
+    }
+
+    .caption.is-left {
+      left: var(--gutter);
+      bottom: 13vh;
+      max-width: min(680px, calc(100vw - 2 * var(--gutter)));
+    }
+
+    .caption.is-right {
+      right: calc(var(--gutter) + 28px);
+      top: 15vh;
+      flex-direction: row-reverse;
+      text-align: right;
+      max-width: min(680px, calc(100vw - 2 * var(--gutter) - 28px));
+    }
+
+    .caption.is-on {
+      opacity: 1;
+      filter: blur(0px);
+      transition: opacity 0.75s var(--ease), filter 0.75s var(--ease);
+    }
+
+    .cap-kanji-col {
+      flex-shrink: 0;
+      transform: translate3d(0, var(--drift, 0px), 0);
+      will-change: transform;
+    }
+
+    .cap-kanji {
+      writing-mode: vertical-rl;
+      font-family: "Yuji Boku", "Shippori Mincho", serif;
+      font-size: clamp(46px, 10vh, 118px);
+      line-height: 1;
+      color: var(--ginkgo);
+      text-shadow: 0 0 28px var(--ginkgo-glow);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0s;
+      user-select: none;
+    }
+
+    .caption.is-right .cap-kanji {
+      color: var(--wisteria);
+      text-shadow: 0 0 28px var(--wisteria-glow);
+    }
+
+    .caption.is-on .cap-kanji {
+      clip-path: inset(0 0 0% 0);
+      transition: clip-path 1.1s var(--ease);
+    }
+
+    .cap-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .caption.is-right .cap-body {
+      align-items: flex-end;
+    }
+
+    .cap-shot {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mist);
+      opacity: 0;
+      transform: translate3d(-36px, 0, 0);
+      transition: none;
+    }
+
+    .caption.is-right .cap-shot {
+      transform: translate3d(36px, 0, 0);
+    }
+
+    .cap-shot b {
+      color: var(--ginkgo);
+      font-weight: 500;
+    }
+
+    .caption.is-right .cap-shot b {
+      color: var(--wisteria);
+    }
+
+    .caption.is-on .cap-shot {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.8s var(--ease) 0.05s, opacity 0.8s var(--ease) 0.05s;
+    }
+
+    .cap-rule {
+      width: min(220px, 42vw);
+      height: 1px;
+      background: var(--ginkgo);
+      box-shadow: 0 0 10px var(--ginkgo-glow);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: none;
+    }
+
+    .caption.is-right .cap-rule {
+      background: var(--wisteria);
+      box-shadow: 0 0 10px var(--wisteria-glow);
+      transform-origin: right center;
+    }
+
+    .caption.is-on .cap-rule {
+      transform: scaleX(1);
+      transition: transform 0.85s var(--ease) 0.1s;
+    }
+
+    .cap-title {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 800;
+      font-size: clamp(38px, 6.2vw, 104px);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: var(--paper);
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .caption.is-right .cap-title {
+      justify-content: flex-end;
+    }
+
+    .cap-letter-wrap {
+      display: inline-block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .cap-letter {
+      display: inline-block;
+      transform: translate3d(0, 108%, 0);
+      transition: none;
+    }
+
+    .caption.is-on .cap-letter {
+      transform: translate3d(0, 0%, 0);
+      transition: transform 0.72s var(--ease) calc(140ms + var(--i) * 32ms);
+    }
+
+    .cap-gloss {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ginkgo);
+      opacity: 0;
+      transform: translate3d(-36px, 0, 0);
+      transition: none;
+    }
+
+    .caption.is-right .cap-gloss {
+      color: var(--wisteria);
+      transform: translate3d(36px, 0, 0);
+    }
+
+    .caption.is-on .cap-gloss {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.8s var(--ease) 0.35s, opacity 0.8s var(--ease) 0.35s;
+    }
+
+    .cap-line {
+      max-width: 34ch;
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.55;
+      color: var(--paper);
+      opacity: 0;
+      transform: translate3d(-36px, 0, 0);
+      transition: none;
+    }
+
+    .caption.is-right .cap-line {
+      transform: translate3d(36px, 0, 0);
+    }
+
+    .caption.is-on .cap-line {
+      opacity: 0.92;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.8s var(--ease) 0.45s, opacity 0.8s var(--ease) 0.45s;
+    }
+
+    /* ================= OUTRO ================= */
+    .outro {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px var(--gutter);
+      gap: 18px;
+      opacity: var(--outro-opacity);
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .outro.is-clickable {
+      pointer-events: auto;
+    }
+
+    .outro-kanji {
+      font-family: "Yuji Boku", serif;
+      font-size: clamp(64px, 11vw, 128px);
+      line-height: 1;
+      color: var(--paper);
+      text-shadow: 0 0 36px var(--rose-glow);
+    }
+
+    .outro-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: clamp(12px, 1.4vw, 15px);
+      letter-spacing: 0.5em;
+      text-indent: 0.5em;
+      text-transform: uppercase;
+      color: var(--ginkgo);
+    }
+
+    .outro-credit {
+      font-size: 14px;
+      color: var(--mist);
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+
+    .outro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      max-width: 680px;
+    }
+
+    .pill-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .pill-primary:hover {
+      background: var(--ginkgo);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--ginkgo-glow);
+    }
+
+    .pill-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: oklch(0.18 0.015 265 / 0.72);
+      color: var(--paper);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .pill-secondary:hover {
+      border-color: var(--ginkgo);
+      background: oklch(0.83 0.14 86 / 0.12);
+      transform: translateY(-2px);
+    }
+
+    .outro-sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--mist);
+    }
+
+    .outro-sublinks a:hover {
+      color: var(--ginkgo);
+    }
+
+    /* ================= DOWNLOAD MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: oklch(0.08 0.014 265 / 0.84);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 24px;
+      background: oklch(0.16 0.014 265 / 0.96);
+      border: 1px solid var(--rule);
+      padding: clamp(22px, 4vw, 34px);
+      position: relative;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.35s var(--ease);
+      box-shadow: 0 30px 90px oklch(0.05 0.01 265 / 0.9);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      display: grid;
+      place-items: center;
+      color: var(--mist);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .modal-close:hover {
+      border-color: var(--rose);
+      color: var(--paper);
+    }
+
+    .modal-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ginkgo);
+      margin-bottom: 8px;
+    }
+
+    .modal-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 8px var(--rose-glow);
+    }
+
+    .modal-title {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 800;
+      font-size: clamp(24px, 3.6vw, 32px);
+      color: var(--paper);
+      line-height: 1.15;
+    }
+
+    .modal-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--mist);
+      line-height: 1.5;
+    }
+
+    .modal-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--rule);
+      background: oklch(0.2 0.015 265 / 0.65);
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .dl-row:hover {
+      border-color: var(--ginkgo);
+      background: oklch(0.83 0.14 86 / 0.08);
+      transform: translateY(-1px);
+    }
+
+    .dl-row--featured {
+      border-color: oklch(0.74 0.17 355 / 0.45);
+      background: oklch(0.74 0.17 355 / 0.08);
+    }
+
+    .dl-row-name {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dl-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--ink);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dl-row-desc {
+      font-size: 12px;
+      color: var(--mist);
+      margin-top: 3px;
+    }
+
+    .dl-row-size {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--mist);
+      flex-shrink: 0;
+    }
+
+    .modal-changelog {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      line-height: 1.65;
+      color: var(--mist);
+    }
+
+    .modal-changelog strong {
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    /* ================= RESPONSIVE (<720px) ================= */
+    @media (max-width: 720px) {
+      .rail,
+      .hud-spec,
+      .hero-meta,
+      .hud-fr {
+        display: none;
+      }
+
+      .hero-kanji-wrap {
+        top: auto;
+        bottom: 24vh;
+        right: var(--gutter);
+      }
+
+      .hero-kanji {
+        font-size: 44px;
+      }
+
+      .caption.is-left {
+        left: var(--gutter);
+        right: var(--gutter);
+        bottom: 12vh;
+        max-width: none;
+      }
+
+      .caption.is-right {
+        left: var(--gutter);
+        right: var(--gutter);
+        top: 12vh;
+        max-width: none;
+      }
+
+      .cap-kanji {
+        font-size: 52px;
+      }
+
+      .cap-line {
+        font-size: 15px;
+      }
+
+      .cap-title {
+        font-size: clamp(32px, 9.5vw, 54px);
+      }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      .grain,
+      .hero-cue-line::after {
+        animation: none !important;
+      }
+
+      .caption,
+      .caption .cap-kanji,
+      .caption .cap-shot,
+      .caption .cap-rule,
+      .caption .cap-letter,
+      .caption .cap-gloss,
+      .caption .cap-line {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading Lyriic showcase">
+    <div class="loader-kanji" aria-hidden="true">詞</div>
+    <div class="loader-bar-wrap">
+      <div id="loader-bar" class="loader-bar"></div>
+    </div>
+    <div id="loader-count" class="loader-count">000 / 100</div>
+  </div>
+
+  <!-- Main Scroll Track -->
+  <main class="track" id="track">
+    <div class="stage" id="stage">
+
+      <!-- Canvas Film Layer clipped by slit -->
+      <div class="film-layer" id="film-layer">
+        <canvas
+          id="stage-canvas"
+          role="img"
+          aria-label="Scroll-driven interactive stage visualizing Lyriic v1.0.3 features: kinetic word-by-word lyrics, Celestial constellations, Comet star-split ribbons, CODE IDE stage, ambient edge lighting, smoky glass desktop overlay, and smart local library."
+        ></canvas>
+        <div class="scrim-left" id="scrim-left" aria-hidden="true"></div>
+        <div class="scrim-right" id="scrim-right" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="grain" id="grain" aria-hidden="true"></div>
+      </div>
+
+      <!-- Glowing Blade / Slit Edge Lines -->
+      <div class="slit-edges" aria-hidden="true">
+        <div class="slit-line slit-line--top"></div>
+        <div class="slit-line slit-line--bottom"></div>
+      </div>
+
+      <!-- Hero Sliced Typography -->
+      <section class="hero is-interactive" id="hero" aria-label="Lyriic Introduction">
+        <p class="hero-kicker">
+          <strong>Your music, cut into light.</strong>
+          Windows music player with 120 FPS kinetic lyrics, Comet &amp; CODE stages, and smoky glass overlay.
+        </p>
+
+        <div class="hero-kanji-wrap">
+          <div class="hero-kanji" aria-hidden="true">詞</div>
+          <span class="hero-ver">v1.0.3</span>
+        </div>
+
+        <div class="hero-title-wrap">
+          <h1 class="hero-title" aria-label="Lyriic">
+            <span class="hero-title-half hero-title-half--top" aria-hidden="true">LYRIIC</span>
+            <span class="hero-title-half hero-title-half--bottom" aria-hidden="true">LYRIIC</span>
+          </h1>
+        </div>
+
+        <div class="hero-cue" aria-hidden="true">
+          <span class="hero-cue-line"></span>
+          <span>Scroll to draw</span>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <div>16 s · 384 frames · 4 stages</div>
+            <div>120 fps · Win 10 &amp; 11 · v1.0.3</div>
+          </div>
+          <button type="button" class="hero-download-inline" data-open-download>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Download Setup v1.0.3 &darr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Film / App HUD -->
+      <header class="hud">
+        <div class="hud-tl">
+          <button type="button" class="hud-brand" id="hud-home" aria-label="Scroll back to top">
+            <span class="hud-brand-kanji" aria-hidden="true">詞</span>
+            <span>Lyriic · v1.0.3</span>
+          </button>
+        </div>
+
+        <div class="hud-tr">
+          <span class="hud-spec">120 fps · Win 10/11 · Zero telemetry</span>
+          <button type="button" class="hud-dl-btn" data-open-download>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download v1.0.3</span>
+          </button>
+        </div>
+
+        <div class="hud-bl">
+          <span class="hud-tc" id="hud-tc">00:00:00:00</span>
+          <span class="hud-fr" id="hud-fr">FR 001 / 384</span>
+        </div>
+
+        <div class="hud-br">
+          <span class="hud-cam-dot" id="hud-cam-dot" aria-hidden="true"></span>
+          <span class="hud-cam-label" id="hud-cam-label">Stage A · Kinetic Flow</span>
+        </div>
+      </header>
+
+      <!-- Right Progress Rail -->
+      <nav class="rail" id="rail" aria-label="Feature chapters"></nav>
+
+      <!-- 9 Alternating Chapters -->
+      <section class="captions" id="captions" aria-label="Lyriic Features"></section>
+
+      <!-- Outro / Final Download Stage -->
+      <section class="outro" id="outro" aria-label="Download Lyriic v1.0.3">
+        <div class="outro-kanji" aria-hidden="true">終</div>
+        <div class="outro-title">Lyriic · v1.0.3</div>
+        <p class="outro-credit">
+          Built by Jeetron1x · Windows 10 &amp; 11 (64-bit) · 100% Local &amp; Zero Telemetry · Auto-Update Ready
+        </p>
+
+        <div class="outro-actions">
+          <a
+            href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-Setup-1.0.3.exe"
+            class="pill-primary"
+            download
+          >
+            Download Lyriic-Setup-1.0.3.exe &darr;
+          </a>
+
+          <a
+            href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-Portable.exe"
+            class="pill-secondary"
+            download
+          >
+            Portable .exe (No Install)
+          </a>
+
+          <button type="button" class="pill-secondary" id="btn-replay">
+            Back to the draw &uarr;
+          </button>
+        </div>
+
+        <div class="outro-sublinks">
+          <a href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-win.zip" download>Portable ZIP (136.1 MB)</a>
+          <span>·</span>
+          <a href="https://github.com/jeetron1x/lyriic/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer">v1.0.3 Release Notes</a>
+          <span>·</span>
+          <a href="https://github.com/jeetron1x/lyriic" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+          <span>·</span>
+          <a href="https://github.com/jeetron1x/lyriic/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <span>·</span>
+          <a href="https://instagram.com/jeetu.sfx" target="_blank" rel="noopener noreferrer">@jeetu.sfx</a>
+          <span>·</span>
+          <a href="https://www.linkedin.com/in/jeet-kumar-sarkar-329656418" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Quick Download Sheet Modal -->
+  <div class="modal-backdrop" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+    <div class="modal-card" id="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close download sheet">&times;</button>
+      <div class="modal-tag">Official Release · v1.0.3</div>
+      <h2 class="modal-title" id="dl-modal-title">Download Lyriic for Windows</h2>
+      <p class="modal-sub">
+        Windows 10 &amp; 11 (64-bit). Free for personal playback with zero telemetry and built-in OTA updates.
+      </p>
+
+      <div class="modal-list">
+        <a
+          href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-Setup-1.0.3.exe"
+          class="dl-row dl-row--featured"
+          download
+        >
+          <div>
+            <div class="dl-row-name">
+              <span>Lyriic-Setup-1.0.3.exe</span>
+              <span class="dl-badge">Newest Setup</span>
+            </div>
+            <div class="dl-row-desc">Windows NSIS installer with Start Menu shortcuts &amp; auto-updater</div>
+          </div>
+          <span class="dl-row-size">105.6 MB</span>
+        </a>
+
+        <a
+          href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-Portable.exe"
+          class="dl-row"
+          download
+        >
+          <div>
+            <div class="dl-row-name">Lyriic-1.0.3-Portable.exe</div>
+            <div class="dl-row-desc">Single standalone executable — zero installation required</div>
+          </div>
+          <span class="dl-row-size">97.7 MB</span>
+        </a>
+
+        <a
+          href="https://github.com/jeetron1x/lyriic/releases/download/v1.0.3/Lyriic-1.0.3-win.zip"
+          class="dl-row"
+          download
+        >
+          <div>
+            <div class="dl-row-name">Lyriic-1.0.3-win.zip</div>
+            <div class="dl-row-desc">Unpacked portable archive for USB drives or manual placement</div>
+          </div>
+          <span class="dl-row-size">136.1 MB</span>
+        </a>
+      </div>
+
+      <div class="modal-changelog">
+        <strong>What&rsquo;s new in v1.0.3:</strong> Comet Stage mode (<code>W</code>), macro 3D CODE IDE stage (<code>E</code>), Celestial constellation stage (<code>C</code>), instrumental break sync fix, and built-in OTA updates.
+        <br />
+        <a href="https://github.com/jeetron1x/lyriic/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer" style="color: var(--ginkgo); text-decoration: underline; display: inline-block; margin-top: 6px;">
+          View full release assets on GitHub &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lenis 1.1.13 (Graceful fallback to native scroll if blocked/unavailable) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const TOTAL_FRAMES = 384;
+      const FPS = 24;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 9 Chapters matching Lyriic v1.0.3 architecture
+      const CHAPTERS = [
+        {
+          id: '01',
+          start: 0,
+          end: 42,
+          cam: 'A',
+          camLabel: 'Stage A · Kinetic Flow',
+          side: 'left',
+          kanji: '動',
+          title: 'Kinetic',
+          gloss: '120 fps word-by-word',
+          line: 'Spring-damped typography locked to 50vh. Instrumental breaks pulse soft dots in time.'
+        },
+        {
+          id: '02',
+          start: 42,
+          end: 85,
+          cam: 'B',
+          camLabel: 'Stage B · Celestial',
+          side: 'right',
+          kanji: '星',
+          title: 'Celestial',
+          gloss: 'orbital constellations',
+          line: 'Press C to plot lyrics as star nodes along rose curves, orbited by a spinning vinyl queue.'
+        },
+        {
+          id: '03',
+          start: 85,
+          end: 132,
+          cam: 'A',
+          camLabel: 'Stage A · Comet Mode',
+          side: 'left',
+          kanji: '彗',
+          title: 'Comet',
+          gloss: 'new in v1.0.3 · press W',
+          line: 'A star flare glides across every phrase as shooting ribbons sweep above water-level reflections.'
+        },
+        {
+          id: '04',
+          start: 132,
+          end: 180,
+          cam: 'B',
+          camLabel: 'Stage B · CODE IDE',
+          side: 'right',
+          kanji: '符',
+          title: 'CODE IDE',
+          gloss: 'new in v1.0.3 · press E',
+          line: 'A macro-angled 3D TypeScript editor compiles each verse live with syntax colors from cover art.'
+        },
+        {
+          id: '05',
+          start: 180,
+          end: 224,
+          cam: 'A',
+          camLabel: 'Stage A · Ambient Halo',
+          side: 'left',
+          kanji: '光',
+          title: 'Ambient',
+          gloss: 'six reactive modes',
+          line: 'Edge-lit window light breathes across Beat Pulse, Aurora, Breathe, Spectrum, Neon, and Static.'
+        },
+        {
+          id: '06',
+          start: 224,
+          end: 266,
+          cam: 'B',
+          camLabel: 'Stage B · Smoky Glass',
+          side: 'right',
+          kanji: '硝',
+          title: 'Smoky Glass',
+          gloss: 'press T on desktop',
+          line: 'A 0.42-alpha frosted mini-player floats cleanly over your wallpaper without blocking your flow.'
+        },
+        {
+          id: '07',
+          start: 266,
+          end: 306,
+          cam: 'A',
+          camLabel: 'Stage A · Four Styles',
+          side: 'left',
+          kanji: '鏡',
+          title: 'Four Styles',
+          gloss: 'shape every line',
+          line: 'Switch between Kinetic Flow, Spatial 3D Perspective Wall, Minimal editorial, and Dual Cassette.'
+        },
+        {
+          id: '08',
+          start: 306,
+          end: 348,
+          cam: 'B',
+          camLabel: 'Stage B · Local Library',
+          side: 'right',
+          kanji: '蔵',
+          title: 'Zero Cloud',
+          gloss: 'playlists & local audio',
+          line: 'Drop in FLAC, WAV, MP3, AAC, OGG, or M4A folders. Unlimited playlists, smart queue, zero telemetry.'
+        },
+        {
+          id: '09',
+          start: 348,
+          end: 384,
+          cam: 'A',
+          camLabel: 'Stage A · Keyboard-First',
+          side: 'left',
+          kanji: '響',
+          title: 'One Breath',
+          gloss: 'shortcuts & OTA v1.0.3',
+          line: 'Space plays, F goes fullscreen, C/W/E switch stages, T floats glass. Built-in updater keeps you current.'
+        }
+      ];
+
+      // DOM refs
+      const loaderEl = document.getElementById('loader');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderCount = document.getElementById('loader-count');
+      const trackEl = document.getElementById('track');
+      const stageEl = document.getElementById('stage');
+      const canvas = document.getElementById('stage-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const scrimLeft = document.getElementById('scrim-left');
+      const scrimRight = document.getElementById('scrim-right');
+      const grainEl = document.getElementById('grain');
+      const heroEl = document.getElementById('hero');
+      const outroEl = document.getElementById('outro');
+      const hudTc = document.getElementById('hud-tc');
+      const hudFr = document.getElementById('hud-fr');
+      const hudCamDot = document.getElementById('hud-cam-dot');
+      const hudCamLabel = document.getElementById('hud-cam-label');
+      const railEl = document.getElementById('rail');
+      const captionsEl = document.getElementById('captions');
+      const modalBackdrop = document.getElementById('download-modal');
+      const modalClose = document.getElementById('modal-close');
+      const btnReplay = document.getElementById('btn-replay');
+      const hudHome = document.getElementById('hud-home');
+
+      // Build film-grain 160px noise tile once
+      (function initGrain() {
+        const gc = document.createElement('canvas');
+        gc.width = 160;
+        gc.height = 160;
+        const gctx = gc.getContext('2d');
+        const img = gctx.createImageData(160, 160);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = (Math.random() * 255) | 0;
+          d[i] = v;
+          d[i + 1] = v;
+          d[i + 2] = v;
+          d[i + 3] = 255;
+        }
+        gctx.putImageData(img, 0, 0);
+        grainEl.style.backgroundImage = `url(${gc.toDataURL('image/png')})`;
+      })();
+
+      // Build 9 captions & progress rail ticks
+      const captionNodes = [];
+      const railNodes = [];
+
+      CHAPTERS.forEach((ch, idx) => {
+        // Rail tick
+        const tick = document.createElement('button');
+        tick.type = 'button';
+        tick.className = `rail-tick ${ch.cam === 'B' ? 'is-b' : ''}`;
+        tick.setAttribute('aria-label', `Jump to Chapter ${ch.id}: ${ch.title}`);
+        tick.innerHTML = `<span class="rail-tick-num">${ch.id}</span><span class="rail-tick-line"></span>`;
+        tick.addEventListener('click', () => jumpToChapter(idx));
+        railEl.appendChild(tick);
+        railNodes.push(tick);
+
+        // Caption block
+        const cap = document.createElement('article');
+        cap.className = `caption ${ch.side === 'right' ? 'is-right' : 'is-left'}`;
+        cap.setAttribute('aria-hidden', 'true');
+
+        const lettersHtml = [...ch.title]
+          .map((char, i) => {
+            const safeChar = char === ' ' ? '&nbsp;' : char;
+            return `<span class="cap-letter-wrap" aria-hidden="true"><span class="cap-letter" style="--i:${i}">${safeChar}</span></span>`;
+          })
+          .join('');
+
+        cap.innerHTML = `
+          <div class="cap-kanji-col" aria-hidden="true">
+            <div class="cap-kanji">${ch.kanji}</div>
+          </div>
+          <div class="cap-body">
+            <div class="cap-shot"><b>Shot ${ch.id}</b> / 09 · ${ch.camLabel}</div>
+            <div class="cap-rule" aria-hidden="true"></div>
+            <h2 class="cap-title" aria-label="${ch.title}">${lettersHtml}</h2>
+            <div class="cap-gloss">${ch.gloss}</div>
+            <p class="cap-line">${ch.line}</p>
+          </div>
+        `;
+        captionsEl.appendChild(cap);
+        captionNodes.push(cap);
+      });
+
+      // Helper math
+      const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      // Canvas resize (DPR capped at 2)
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Pre-computed deterministic stars for Comet & Celestial stages
+      const STARS = Array.from({ length: 64 }, (_, i) => ({
+        x: (i * 0.61803398875) % 1,
+        y: ((i * 0.38196601125 + 0.17 * (i % 7)) % 1),
+        r: 0.75 + (i % 4) * 0.45,
+        phase: i * 1.49
+      }));
+
+      // Scroll-scrubbed Canvas Renderer (deterministic by frame/progress + ambient time)
+      function drawStageFrame(frameFloat, p, activeChapterIdx) {
+        const t = frameFloat / FPS; // 0 .. 16s
+        const w = vw;
+        const h = vh;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+
+        // Clear base
+        ctx.fillStyle = '#090a10';
+        ctx.fillRect(0, 0, w, h);
+
+        // Helper for crossfading chapter scenes cleanly
+        const sliceF = p <= 0.07 ? 0 : p >= 0.925 ? 8.999 : ((p - 0.07) / (0.925 - 0.07)) * 9;
+        const chIdx = clamp(Math.floor(sliceF), 0, 8);
+        const localT = clamp(sliceF - chIdx, 0, 1);
+
+        // Draw background ambience per chapter
+        const palettes = [
+          { a: [251, 110, 144], b: [245, 198, 128] }, // 01 Kinetic
+          { a: [148, 132, 245], b: [251, 110, 144] }, // 02 Celestial
+          { a: [245, 198, 128], b: [185, 212, 255] }, // 03 Comet
+          { a: [110, 231, 183], b: [148, 132, 245] }, // 04 CODE
+          { a: [251, 110, 144], b: [56, 189, 248] },  // 05 Ambient
+          { a: [224, 170, 255], b: [251, 110, 144] }, // 06 Smoky Glass
+          { a: [245, 198, 128], b: [251, 110, 144] }, // 07 Four Styles
+          { a: [167, 139, 250], b: [52, 211, 153] },  // 08 Zero Cloud
+          { a: [251, 110, 144], b: [245, 198, 128] }  // 09 One Breath
+        ];
+        const pal = palettes[chIdx];
+        const nextPal = palettes[Math.min(8, chIdx + 1)];
+        const blend = smoothstep(0.82, 1.0, localT);
+        const rA = Math.round(lerp(pal.a[0], nextPal.a[0], blend));
+        const gA = Math.round(lerp(pal.a[1], nextPal.a[1], blend));
+        const bA = Math.round(lerp(pal.a[2], nextPal.a[2], blend));
+        const rB = Math.round(lerp(pal.b[0], nextPal.b[0], blend));
+        const gB = Math.round(lerp(pal.b[1], nextPal.b[1], blend));
+        const bB = Math.round(lerp(pal.b[2], nextPal.b[2], blend));
+
+        // Ambient backdrop glow
+        const bgGrad = ctx.createRadialGradient(
+          cx + Math.sin(t * 0.7) * w * 0.1,
+          cy + Math.cos(t * 0.5) * h * 0.08,
+          w * 0.02,
+          cx,
+          cy,
+          Math.max(w, h) * 0.7
+        );
+        bgGrad.addColorStop(0, `rgba(${rA}, ${gA}, ${bA}, 0.22)`);
+        bgGrad.addColorStop(0.45, `rgba(${rB}, ${gB}, ${bB}, 0.09)`);
+        bgGrad.addColorStop(1, 'rgba(9, 10, 16, 1)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Edge-lit subtle ambient frame inside canvas
+        const beat = 0.5 + 0.5 * Math.sin(t * 4.4);
+        ctx.save();
+        ctx.strokeStyle = `rgba(${rA}, ${gA}, ${bA}, ${0.18 + beat * 0.25})`;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(10, 10, w - 20, h - 20);
+        ctx.restore();
+
+        // Dispatch scene visual based on chapter index
+        switch (chIdx) {
+          case 0:
+            drawKineticScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA);
+            break;
+          case 1:
+            drawCelestialScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA, rB, gB, bB);
+            break;
+          case 2:
+            drawCometScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA, rB, gB, bB);
+            break;
+          case 3:
+            drawCodeScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA, rB, gB, bB);
+            break;
+          case 4:
+            drawAmbientScene(ctx, w, h, cx, cy, localT, t);
+            break;
+          case 5:
+            drawSmokyGlassScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA, rB, gB, bB);
+            break;
+          case 6:
+            drawFourStylesScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA, rB, gB, bB);
+            break;
+          case 7:
+            drawLocalLibraryScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA, rB, gB, bB);
+            break;
+          case 8:
+            drawKeyboardScene(ctx, w, h, cx, cy, localT, t, rA, gA, bA, rB, gB, bB);
+            break;
+        }
+      }
+
+      function drawKineticScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA) {
+        const words = ['Signals', 'moving', 'in', 'the', 'midnight', 'rain'];
+        const activeWord = lt * words.length;
+
+        // Horizontal frequency ripple at bottom
+        ctx.save();
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 14) {
+          const norm = x / w;
+          const env = Math.sin(norm * Math.PI);
+          const amp = (14 + 26 * Math.sin(lt * Math.PI)) * env;
+          const y = h * 0.78 + Math.sin(norm * 18 + t * 5) * amp * Math.cos(norm * 6 - t * 3);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${rA}, ${gA}, ${bA}, 0.55)`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Previous dim line
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const fontSize = clamp(w * 0.036, 20, 48);
+        ctx.font = `500 ${Math.round(fontSize * 0.52)}px "Zen Kaku Gothic New", sans-serif`;
+        ctx.fillStyle = 'rgba(245, 242, 235, 0.25)';
+        ctx.fillText('Cascading through the frosted glass again', cx, cy - fontSize * 1.65);
+
+        // Word-by-word kinetic line centered at 50vh
+        ctx.font = `800 ${Math.round(fontSize)}px "Shippori Mincho", serif`;
+        const spacing = fontSize * 0.42;
+        const widths = words.map((wd) => ctx.measureText(wd).width);
+        const totalW = widths.reduce((a, b) => a + b, 0) + spacing * (words.length - 1);
+        let cursorX = cx - totalW / 2;
+
+        words.forEach((wd, i) => {
+          const wdW = widths[i];
+          const wordCenterX = cursorX + wdW / 2;
+          const dist = activeWord - i;
+          const isActive = dist >= 0 && dist < 1;
+          const isPast = dist >= 1;
+          const springY = isActive ? -Math.sin(dist * Math.PI) * 10 : 0;
+          const scale = isActive ? 1 + 0.1 * Math.sin(dist * Math.PI) : 1;
+
+          ctx.save();
+          ctx.translate(wordCenterX, cy + springY);
+          ctx.scale(scale, scale);
+          if (isActive) {
+            ctx.shadowColor = `rgba(${rA}, ${gA}, ${bA}, 0.85)`;
+            ctx.shadowBlur = 22;
+            ctx.fillStyle = `rgb(${rA}, ${gA}, ${bA})`;
+          } else if (isPast) {
+            ctx.fillStyle = 'rgba(245, 242, 235, 0.94)';
+          } else {
+            ctx.fillStyle = 'rgba(245, 242, 235, 0.24)';
+          }
+          ctx.fillText(wd, 0, 0);
+          ctx.restore();
+          cursorX += wdW + spacing;
+        });
+
+        // Instrumental dots below
+        const dotBaseY = cy + fontSize * 1.55;
+        for (let d = -1; d <= 1; d++) {
+          const pulse = 0.35 + 0.65 * Math.max(0, Math.sin(t * 5 - d * 0.9));
+          ctx.beginPath();
+          ctx.arc(cx + d * 18, dotBaseY, 3.5 + pulse * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rA}, ${gA}, ${bA}, ${0.3 + pulse * 0.65})`;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawCelestialScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA, rB, gB, bB) {
+        ctx.save();
+
+        // Top-center digital lock-screen clock
+        ctx.textAlign = 'center';
+        ctx.font = '400 13px "IBM Plex Mono", monospace';
+        ctx.fillStyle = 'rgba(245, 242, 235, 0.55)';
+        ctx.fillText('FRIDAY, DECEMBER 11', cx, h * 0.11);
+        ctx.font = `800 ${Math.round(clamp(w * 0.055, 34, 62))}px "Zen Kaku Gothic New", sans-serif`;
+        ctx.fillStyle = 'rgba(245, 242, 235, 0.9)';
+        ctx.fillText('20:23', cx, h * 0.175);
+
+        // Parametric rose/Lissajous orbit curve
+        const rx = Math.min(w * 0.32, 340);
+        const ry = Math.min(h * 0.2, 165);
+        const orbitY = cy - h * 0.02;
+        const lobes = 3;
+        const rot = lt * 0.8 + t * 0.12;
+
+        ctx.beginPath();
+        const steps = 160;
+        for (let s = 0; s <= steps; s++) {
+          const a = (s / steps) * Math.PI * 2;
+          const mod = 1 + 0.22 * Math.cos(lobes * a + rot);
+          const x = cx + Math.cos(a) * rx * mod;
+          const y = orbitY + Math.sin(a * 1 + 0.4) * ry * mod * 0.88 + Math.sin(2 * a + rot) * 26;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        const curveGrad = ctx.createLinearGradient(cx - rx, orbitY, cx + rx, orbitY);
+        curveGrad.addColorStop(0, `rgba(${rA}, ${gA}, ${bA}, 0.55)`);
+        curveGrad.addColorStop(0.5, 'rgba(245, 242, 235, 0.7)');
+        curveGrad.addColorStop(1, `rgba(${rB}, ${gB}, ${bB}, 0.55)`);
+        ctx.strokeStyle = curveGrad;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Word star nodes along the spline
+        const starWords = ['you', 'helped', 'me', 'find', 'the', 'light', 'inside', 'the', 'dark'];
+        const activeIdx = lt * starWords.length;
+
+        starWords.forEach((wd, i) => {
+          const a = (i / starWords.length) * Math.PI * 2 + 0.35;
+          const mod = 1 + 0.22 * Math.cos(lobes * a + rot);
+          const x = cx + Math.cos(a) * rx * mod;
+          const y = orbitY + Math.sin(a + 0.4) * ry * mod * 0.88 + Math.sin(2 * a + rot) * 26;
+          const active = Math.abs(activeIdx - i) < 0.75;
+
+          ctx.beginPath();
+          ctx.arc(x, y, active ? 5.5 : 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = active ? '#fff' : `rgba(${rA}, ${gA}, ${bA}, 0.75)`;
+          ctx.fill();
+
+          if (active) {
+            ctx.beginPath();
+            ctx.arc(x, y, 16, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(${rB}, ${gB}, ${bB}, 0.85)`;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          ctx.font = `${active ? 700 : 400} ${active ? 18 : 13}px "Zen Kaku Gothic New", sans-serif`;
+          ctx.fillStyle = active ? '#ffffff' : 'rgba(245, 242, 235, 0.55)';
+          ctx.fillText(wd, x, y - (active ? 22 : 12));
+        });
+
+        // Bottom-left Spinning Vinyl & Radial Queue Wheel
+        const vx = Math.max(w * 0.16, 120);
+        const vy = h * 0.78;
+        const vr = Math.min(w, h) * 0.095;
+        ctx.save();
+        ctx.translate(vx, vy);
+        ctx.rotate(lt * Math.PI * 4);
+        ctx.beginPath();
+        ctx.arc(0, 0, vr, 0, Math.PI * 2);
+        ctx.fillStyle = '#14151e';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Vinyl grooves
+        for (let gr = vr * 0.45; gr < vr * 0.92; gr += 7) {
+          ctx.beginPath();
+          ctx.arc(0, 0, gr, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        // Center cover disc
+        ctx.beginPath();
+        ctx.arc(0, 0, vr * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = `rgb(${rB}, ${gB}, ${bB})`;
+        ctx.fill();
+        ctx.restore();
+
+        // Queue spokes around vinyl
+        const queueLabels = ['NOW · Starboy', 'NEXT · Velvet Neon', 'Midnight Rain'];
+        ctx.textAlign = 'left';
+        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        queueLabels.forEach((lbl, qi) => {
+          const ang = -0.65 + qi * 0.42;
+          const sx = vx + Math.cos(ang) * (vr + 18);
+          const sy = vy + Math.sin(ang) * (vr + 18);
+          ctx.fillStyle = qi === 0 ? `rgb(${rB}, ${gB}, ${bB})` : 'rgba(245,242,235,0.45)';
+          ctx.fillText(lbl, sx, sy);
+        });
+
+        ctx.restore();
+      }
+
+      function drawCometScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA, rB, gB, bB) {
+        ctx.save();
+
+        // Midnight starfield
+        STARS.forEach((st) => {
+          const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 2.3 + st.phase));
+          ctx.beginPath();
+          ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 246, 226, ${tw * 0.7})`;
+          ctx.fill();
+        });
+
+        // Sweeping multi-strand shooting-star comet ribbon
+        const ribbonY = cy - h * 0.04;
+        const flareX = lerp(w * 0.16, w * 0.84, lt);
+        const flareY = ribbonY + Math.sin(lt * Math.PI * 1.4 - 0.6) * h * 0.11;
+
+        for (let strand = -2; strand <= 2; strand++) {
+          ctx.beginPath();
+          for (let s = 0; s <= 70; s++) {
+            const f = s / 70;
+            const px = lerp(w * 0.08, flareX, f);
+            const py = ribbonY + Math.sin(f * Math.PI * 1.4 - 0.6) * h * 0.11 + strand * 4 * (1 - f * 0.6);
+            if (s === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = strand === 0
+            ? `rgba(255, 236, 195, 0.9)`
+            : `rgba(${rA}, ${gA}, ${bA}, ${0.32 - Math.abs(strand) * 0.08})`;
+          ctx.lineWidth = strand === 0 ? 2.4 : 1.1;
+          ctx.stroke();
+        }
+
+        // Moving Star Flare Sprite
+        const flareGrad = ctx.createRadialGradient(flareX, flareY, 1, flareX, flareY, 46);
+        flareGrad.addColorStop(0, '#ffffff');
+        flareGrad.addColorStop(0.22, `rgba(${rA}, ${gA}, ${bA}, 0.85)`);
+        flareGrad.addColorStop(1, 'rgba(245, 198, 128, 0)');
+        ctx.fillStyle = flareGrad;
+        ctx.beginPath();
+        ctx.arc(flareX, flareY, 46, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Star-split editorial lyric & water-level reflection
+        ctx.textAlign = 'center';
+        const fs = clamp(w * 0.036, 22, 46);
+        ctx.font = `800 ${Math.round(fs)}px "Shippori Mincho", serif`;
+        ctx.fillStyle = 'rgba(255, 245, 228, 0.95)';
+        ctx.fillText('Chasing the comet horizon', cx, cy + h * 0.12);
+
+        // Luminous water reflection
+        ctx.save();
+        ctx.translate(cx, cy + h * 0.21);
+        ctx.scale(1, -0.55);
+        ctx.fillStyle = `rgba(${rA}, ${gA}, ${bA}, 0.22)`;
+        ctx.fillText('Chasing the comet horizon', 0, 0);
+        ctx.restore();
+
+        // Concentric Orbital Album Orb (bottom-right)
+        const ox = w * 0.82;
+        const oy = h * 0.72;
+        for (let ring = 1; ring <= 3; ring++) {
+          ctx.beginPath();
+          ctx.arc(ox, oy, 26 + ring * 14 + Math.sin(t * 3 + ring) * 2, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${rB}, ${gB}, ${bB}, ${0.42 - ring * 0.1})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawCodeScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA, rB, gB, bB) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        // Macro 3D camera rig tilt + subtle zoom breathing
+        const zoom = 1 + Math.sin(lt * Math.PI) * 0.08;
+        ctx.scale(zoom, zoom);
+        ctx.rotate(-0.045 + lt * 0.03);
+
+        const ew = Math.min(w * 0.72, 680);
+        const eh = Math.min(h * 0.56, 380);
+        const ex = -ew / 2;
+        const ey = -eh / 2;
+
+        // IDE Window frame
+        ctx.fillStyle = 'rgba(13, 15, 24, 0.92)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, ex, ey, ew, eh, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        // Titlebar & TS Tab
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fillRect(ex + 1, ey + 1, ew - 2, 36);
+        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = `rgb(${rA}, ${gA}, ${bA})`;
+        ctx.fillText('TS  velvet-neon.lyrics.ts', ex + 20, ey + 23);
+
+        // Live-typed TypeScript AST lines
+        const codeLines = [
+          { kw: 'export async function ', fn: 'performVerse', rest: '(bpm: 120) {' },
+          { kw: '  if ', fn: '(you.feel', rest: '(pulse.resonance)) {' },
+          { kw: '    await ', fn: 'emitLyric', rest: '("echoes in the neon");' },
+          { kw: '    return ', fn: 'halo.glow', rest: '({ alpha: 0.42 });' },
+          { kw: '  }', fn: '', rest: '' },
+          { kw: '}', fn: '', rest: '' }
+        ];
+
+        const lineH = clamp(eh * 0.1, 24, 34);
+        const startY = ey + 78;
+        const revealLines = 1 + lt * (codeLines.length - 0.5);
+
+        ctx.font = `400 ${Math.round(clamp(ew * 0.023, 12, 16))}px "IBM Plex Mono", monospace`;
+
+        codeLines.forEach((ln, idx) => {
+          const y = startY + idx * lineH;
+          if (idx > Math.ceil(revealLines)) return;
+
+          // Gutter line number
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.fillText(String(idx + 1).padStart(2, '0'), ex + 20, y);
+
+          const fullText = ln.kw + ln.fn + ln.rest;
+          const charLimit = idx === Math.floor(revealLines)
+            ? Math.floor((revealLines - idx) * fullText.length)
+            : fullText.length;
+
+          let x = ex + 58;
+          const kwStr = ln.kw.slice(0, charLimit);
+          const fnStr = ln.fn.slice(0, Math.max(0, charLimit - ln.kw.length));
+          const restStr = ln.rest.slice(0, Math.max(0, charLimit - ln.kw.length - ln.fn.length));
+
+          ctx.fillStyle = `rgb(${rB}, ${gB}, ${bB})`;
+          ctx.fillText(kwStr, x, y);
+          x += ctx.measureText(kwStr).width;
+
+          ctx.fillStyle = `rgb(${rA}, ${gA}, ${bA})`;
+          ctx.fillText(fnStr, x, y);
+          x += ctx.measureText(fnStr).width;
+
+          ctx.fillStyle = 'rgba(245, 242, 235, 0.88)';
+          ctx.fillText(restStr, x, y);
+
+          // Phosphor caret flare + [Tab] ghost pill on active typing line
+          if (idx === Math.floor(revealLines)) {
+            x += ctx.measureText(restStr).width;
+            ctx.fillStyle = `rgb(${rA}, ${gA}, ${bA})`;
+            ctx.fillRect(x + 2, y - 13, 2.5, 17);
+
+            ctx.fillStyle = `rgba(${rA}, ${gA}, ${bA}, 0.2)`;
+            roundRect(ctx, x + 12, y - 14, 48, 19, 5);
+            ctx.fill();
+            ctx.fillStyle = `rgb(${rA}, ${gA}, ${bA})`;
+            ctx.fillText('Tab', x + 22, y);
+          }
+        });
+
+        // Foreground out-of-focus bokeh orbs
+        const bokehs = [
+          { x: ex + ew * 0.88, y: ey + eh * 0.2, r: 34, c: `${rA}, ${gA}, ${bA}` },
+          { x: ex + ew * 0.12, y: ey + eh * 0.86, r: 44, c: `${rB}, ${gB}, ${bB}` }
+        ];
+        bokehs.forEach((bk) => {
+          const g = ctx.createRadialGradient(bk.x, bk.y, 2, bk.x, bk.y, bk.r);
+          g.addColorStop(0, `rgba(${bk.c}, 0.35)`);
+          g.addColorStop(1, `rgba(${bk.c}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(bk.x, bk.y, bk.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+      }
+
+      function drawAmbientScene(ctx, w, h, cx, cy, lt, t) {
+        const modes = ['Beat Pulse', 'Aurora', 'Breathe', 'Spectrum', 'Neon', 'Static'];
+        const colors = [
+          [251, 110, 144],
+          [56, 189, 248],
+          [167, 139, 250],
+          [245, 198, 128],
+          [244, 63, 94],
+          [245, 242, 235]
+        ];
+        const mIdx = Math.min(5, Math.floor(lt * 6));
+        const col = colors[mIdx];
+
+        ctx.save();
+        // Multi-ring reactive halo perimeter
+        for (let r = 1; r <= 4; r++) {
+          const pad = 26 + r * 24 + Math.sin(t * 4 + r) * 6;
+          ctx.strokeStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, ${0.55 - r * 0.11})`;
+          ctx.lineWidth = r === 1 ? 3 : 1.5;
+          roundRect(ctx, pad, pad, w - pad * 2, h - pad * 2, 28);
+          ctx.stroke();
+        }
+
+        // Active mode indicator in center
+        ctx.textAlign = 'center';
+        ctx.font = '500 12px "IBM Plex Mono", monospace';
+        ctx.fillStyle = `rgb(${col[0]}, ${col[1]}, ${col[2]})`;
+        ctx.fillText('HALO ENGINE ACTIVE', cx, cy - 36);
+
+        ctx.font = `800 ${Math.round(clamp(w * 0.045, 26, 56))}px "Shippori Mincho", serif`;
+        ctx.fillStyle = '#f5f2eb';
+        ctx.fillText(modes[mIdx], cx, cy + 8);
+
+        // Mode selector pills along bottom
+        const pillGap = 10;
+        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        const pillW = Math.min(92, (w - 80) / 6);
+        const startX = cx - (modes.length * (pillW + pillGap) - pillGap) / 2;
+        modes.forEach((m, i) => {
+          const px = startX + i * (pillW + pillGap);
+          const py = cy + 62;
+          const isCur = i === mIdx;
+          ctx.fillStyle = isCur ? `rgba(${col[0]}, ${col[1]}, ${col[2]}, 0.25)` : 'rgba(255,255,255,0.05)';
+          ctx.strokeStyle = isCur ? `rgb(${col[0]}, ${col[1]}, ${col[2]})` : 'rgba(255,255,255,0.14)';
+          roundRect(ctx, px, py, pillW, 28, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = isCur ? '#ffffff' : 'rgba(245,242,235,0.5)';
+          ctx.fillText(m.split(' ')[0], px + pillW / 2, py + 18);
+        });
+
+        ctx.restore();
+      }
+
+      function drawSmokyGlassScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA, rB, gB, bB) {
+        ctx.save();
+        // Simulated desktop wallpaper shapes
+        const wg = ctx.createLinearGradient(0, 0, w, h);
+        wg.addColorStop(0, '#16132b');
+        wg.addColorStop(0.5, '#251738');
+        wg.addColorStop(1, '#121829');
+        ctx.fillStyle = wg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Floating background geometric desktop cards (showing translucency)
+        ctx.fillStyle = `rgba(${rA}, ${gA}, ${bA}, 0.12)`;
+        roundRect(ctx, cx - w * 0.34, cy - h * 0.26, w * 0.28, h * 0.36, 18);
+        ctx.fill();
+        ctx.fillStyle = `rgba(${rB}, ${gB}, ${bB}, 0.1)`;
+        roundRect(ctx, cx + w * 0.08, cy - h * 0.1, w * 0.28, h * 0.34, 18);
+        ctx.fill();
+
+        // Smoky Glass Overlay Card (0.42 alpha)
+        const cw = Math.min(w * 0.64, 520);
+        const ch = 190;
+        const floatY = Math.sin(t * 1.5) * 6;
+        const x = cx - cw / 2;
+        const y = cy - ch / 2 + floatY;
+
+        ctx.fillStyle = 'rgba(14, 15, 22, 0.42)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, x, y, cw, ch, 26);
+        ctx.fill();
+        ctx.stroke();
+
+        // Overlay badge & lyrics
+        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = `rgb(${rB}, ${gB}, ${bB})`;
+        ctx.fillText('OVERLAY MODE · ALPHA 0.42 · [T]', x + 26, y + 34);
+
+        ctx.textAlign = 'center';
+        ctx.font = `800 ${Math.round(clamp(cw * 0.058, 20, 30))}px "Shippori Mincho", serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('Floating above every window', cx, y + 104);
+
+        // Mini progress bar
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        roundRect(ctx, x + 26, y + 146, cw - 52, 4, 2);
+        ctx.fill();
+        ctx.fillStyle = `rgb(${rB}, ${gB}, ${bB})`;
+        roundRect(ctx, x + 26, y + 146, (cw - 52) * (0.25 + lt * 0.6), 4, 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawFourStylesScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA, rB, gB, bB) {
+        const styles = ['Kinetic Flow', 'Spatial 3D Wall', 'Minimal Editorial', 'Dual Cassette'];
+        const sIdx = Math.min(3, Math.floor(lt * 4));
+
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        ctx.fillStyle = `rgb(${rA}, ${gA}, ${bA})`;
+        ctx.fillText(`STYLE 0${sIdx + 1} / 04 · ${styles[sIdx].toUpperCase()}`, cx, h * 0.26);
+
+        if (sIdx === 1) {
+          // Spatial 3D Wall tilted layers
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.transform(1, -0.06, 0.14, 0.94, 0, 0);
+          for (let row = -2; row <= 2; row++) {
+            const active = row === 0;
+            ctx.font = `800 ${active ? 38 : 22}px "Shippori Mincho", serif`;
+            ctx.fillStyle = active ? `rgb(${rA}, ${gA}, ${bA})` : 'rgba(245,242,235,0.22)';
+            ctx.fillText(active ? 'Depth in every syllable' : 'Receding harmonic plane', 0, row * 48);
+          }
+          ctx.restore();
+        } else if (sIdx === 3) {
+          // Dual Cassette cards
+          const bw = Math.min(w * 0.62, 460);
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.strokeStyle = `rgba(${rA}, ${gA}, ${bA}, 0.55)`;
+          roundRect(ctx, cx - bw / 2, cy - 62, bw, 56, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '700 22px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText('Active lyric cassette', cx, cy - 26);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.03)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          roundRect(ctx, cx - bw / 2, cy + 12, bw, 48, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '500 16px "Zen Kaku Gothic New", sans-serif';
+          ctx.fillStyle = 'rgba(245,242,235,0.45)';
+          ctx.fillText('Upcoming line preview', cx, cy + 42);
+        } else {
+          ctx.font = `800 ${Math.round(clamp(w * 0.042, 24, 52))}px "Shippori Mincho", serif`;
+          ctx.fillStyle = sIdx === 0 ? `rgb(${rA}, ${gA}, ${bA})` : '#f5f2eb';
+          ctx.fillText(sIdx === 0 ? 'Bouncy kinetic spring' : 'Pure editorial contrast', cx, cy);
+        }
+        ctx.restore();
+      }
+
+      function drawLocalLibraryScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA, rB, gB, bB) {
+        const formats = ['FLAC', 'WAV', 'MP3', 'AAC', 'OGG', 'M4A'];
+        ctx.save();
+
+        // Waveform spectrum bars across middle
+        const bars = 36;
+        const barW = Math.min(10, (w * 0.6) / bars);
+        const totalW = bars * (barW + 6);
+        const startX = cx - totalW / 2;
+        for (let i = 0; i < bars; i++) {
+          const env = Math.sin((i / bars) * Math.PI);
+          const bh = (18 + 90 * Math.abs(Math.sin(i * 0.45 + t * 3.5 + lt * 4))) * env;
+          ctx.fillStyle = i / bars < lt
+            ? `rgba(${rB}, ${gB}, ${bB}, 0.85)`
+            : `rgba(${rA}, ${gA}, ${bA}, 0.35)`;
+          roundRect(ctx, startX + i * (barW + 6), cy - bh / 2, barW, bh, 4);
+          ctx.fill();
+        }
+
+        // Format chips
+        ctx.font = '500 11px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        const cw = 64;
+        const fx0 = cx - (formats.length * (cw + 8) - 8) / 2;
+        formats.forEach((fmt, idx) => {
+          const fx = fx0 + idx * (cw + 8);
+          const fy = cy + 96;
+          ctx.fillStyle = 'rgba(255,255,255,0.05)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+          roundRect(ctx, fx, fy, cw, 26, 13);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#f5f2eb';
+          ctx.fillText(fmt, fx + cw / 2, fy + 17);
+        });
+
+        ctx.restore();
+      }
+
+      function drawKeyboardScene(ctx, w, h, cx, cy, lt, t, rA, gA, bA) {
+        const keys = ['SPACE', 'F', 'T', 'C', 'W', 'E', 'L', 'S', 'R', 'ESC'];
+        const activeK = Math.floor(lt * keys.length);
+
+        ctx.save();
+        ctx.font = '500 12px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+
+        const cols = 5;
+        const kw = clamp(w * 0.085, 52, 82);
+        const kh = 46;
+        const gap = 12;
+        const gridW = cols * kw + (cols - 1) * gap;
+        const ox = cx - gridW / 2;
+        const oy = cy - kh - gap / 2;
+
+        keys.forEach((k, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const x = ox + col * (kw + gap);
+          const y = oy + row * (kh + gap);
+          const on = i <= activeK;
+
+          ctx.fillStyle = on ? `rgba(${rA}, ${gA}, ${bA}, 0.2)` : 'rgba(255,255,255,0.04)';
+          ctx.strokeStyle = on ? `rgb(${rA}, ${gA}, ${bA})` : 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = on ? 1.6 : 1;
+          roundRect(ctx, x, y, kw, kh, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = on ? '#ffffff' : 'rgba(245,242,235,0.45)';
+          ctx.fillText(k, x + kw / 2, y + kh / 2 + 4);
+        });
+        ctx.restore();
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      // Scroll & Lenis setup
+      let lenis = null;
+      let isReady = false;
+      let scrollVelocity = 0;
+      let smoothVelocity = 0;
+      let lastScrollY = window.scrollY;
+      let lastDrawnKey = '';
+
+      function initLenis() {
+        if (reducedMotion || typeof window.Lenis !== 'function') return;
+        lenis = new window.Lenis({
+          lerp: 0.075,
+          wheelMultiplier: 0.85,
+          smoothWheel: true,
+          syncTouch: false
+        });
+        lenis.stop();
+        lenis.on('scroll', (e) => {
+          scrollVelocity = e.velocity || 0;
+        });
+      }
+
+      // Loader sequence (warms fonts & pre-caches frame render)
+      function runLoader() {
+        let pct = reducedMotion ? 100 : 0;
+        const start = performance.now();
+        const dur = reducedMotion ? 0 : 750;
+
+        function tickLoader(now) {
+          const elapsed = now - start;
+          pct = dur === 0 ? 100 : Math.min(100, Math.round((elapsed / dur) * 100));
+          loaderBar.style.width = `${pct}%`;
+          loaderCount.textContent = `${String(pct).padStart(3, '0')} / 100`;
+
+          if (pct < 100) {
+            requestAnimationFrame(tickLoader);
+          } else {
+            isReady = true;
+            loaderEl.classList.add('is-done');
+            if (lenis) lenis.start();
+          }
+        }
+        requestAnimationFrame(tickLoader);
+      }
+
+      // Scroll jump helpers
+      function getTrackProgress() {
+        const maxScroll = Math.max(1, trackEl.offsetHeight - vh);
+        return clamp(window.scrollY / maxScroll, 0, 1);
+      }
+
+      function jumpToChapter(index) {
+        const maxScroll = Math.max(1, trackEl.offsetHeight - vh);
+        const sliceCenterP = 0.07 + ((index + 0.42) / 9) * (0.925 - 0.07);
+        const targetY = sliceCenterP * maxScroll;
+        if (lenis) {
+          lenis.scrollTo(targetY, { duration: 1.4 });
+        } else {
+          window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      }
+
+      // Replay back to top over 3.2s cubic ease-out
+      function replayToTop() {
+        if (reducedMotion) {
+          window.scrollTo(0, 0);
+          return;
+        }
+        if (lenis) lenis.stop();
+        const startY = window.scrollY;
+        const startTime = performance.now();
+        const duration = 3200;
+
+        function step(now) {
+          const t = clamp((now - startTime) / duration, 0, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          window.scrollTo(0, startY * (1 - eased));
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else if (lenis) {
+            lenis.start();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      btnReplay.addEventListener('click', replayToTop);
+      hudHome.addEventListener('click', () => {
+        if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+        else window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
+      // Download modal bindings
+      function openModal() {
+        modalBackdrop.classList.add('is-open');
+        if (lenis) lenis.stop();
+      }
+      function closeModal() {
+        modalBackdrop.classList.remove('is-open');
+        if (lenis && isReady) lenis.start();
+      }
+
+      document.querySelectorAll('[data-open-download]').forEach((btn) => {
+        btn.addEventListener('click', openModal);
+      });
+      modalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      // Single requestAnimationFrame loop
+      function loop(now) {
+        if (lenis) lenis.raf(now);
+
+        const curScrollY = window.scrollY;
+        if (!lenis) {
+          scrollVelocity = curScrollY - lastScrollY;
+        }
+        lastScrollY = curScrollY;
+        smoothVelocity = lerp(smoothVelocity, scrollVelocity, 0.14);
+        const driftPx = clamp(smoothVelocity * -0.7, -60, 60);
+
+        const p = getTrackProgress();
+
+        // 1. Slit band height & inset
+        const minBand = Math.max(14, vh * 0.026);
+        let band;
+        if (p <= 0.004) {
+          band = minBand;
+        } else if (p < 0.07) {
+          const tOpen = easeInOutCubic(smoothstep(0.004, 0.07, p));
+          band = lerp(minBand, vh, tOpen);
+        } else if (p <= 0.94) {
+          band = vh;
+        } else if (p < 0.99) {
+          const tClose = easeInOutCubic(smoothstep(0.94, 0.99, p));
+          band = lerp(vh, 2, tClose);
+        } else {
+          band = 2;
+        }
+        const inset = Math.max(0, (vh - band) * 0.5);
+
+        // Slit edge glow opacity (fades out as slit opens, returns at end)
+        let slitAlpha = 1;
+        if (p > 0.01 && p < 0.075) {
+          slitAlpha = 1 - smoothstep(0.02, 0.07, p);
+        } else if (p >= 0.075 && p < 0.935) {
+          slitAlpha = 0;
+        } else if (p >= 0.935) {
+          slitAlpha = smoothstep(0.935, 0.96, p);
+        }
+
+        // Hero & Outro opacities
+        const heroOpacity = 1 - smoothstep(0.005, 0.06, p);
+        const outroOpacity = smoothstep(0.955, 0.995, p);
+
+        stageEl.style.setProperty('--band', `${band.toFixed(2)}px`);
+        stageEl.style.setProperty('--inset', `${inset.toFixed(2)}px`);
+        stageEl.style.setProperty('--slit-alpha', slitAlpha.toFixed(3));
+        stageEl.style.setProperty('--hero-opacity', heroOpacity.toFixed(3));
+        stageEl.style.setProperty('--outro-opacity', outroOpacity.toFixed(3));
+
+        heroEl.classList.toggle('is-interactive', heroOpacity > 0.4);
+        outroEl.classList.toggle('is-clickable', outroOpacity > 0.6);
+
+        // 2. Frame & Chapter mapping
+        let frameFloat = 0;
+        let activeIdx = 0;
+        let leftOn = false;
+        let rightOn = false;
+
+        if (p <= 0.07) {
+          frameFloat = lerp(0, 3, p / 0.07);
+          activeIdx = 0;
+        } else if (p < 0.925) {
+          const slicePos = ((p - 0.07) / (0.925 - 0.07)) * 9;
+          activeIdx = clamp(Math.floor(slicePos), 0, 8);
+          const sliceFrac = clamp(slicePos - activeIdx, 0, 1);
+          const ch = CHAPTERS[activeIdx];
+          const chStart = activeIdx === 0 ? 3 : ch.start;
+          frameFloat = lerp(chStart, ch.end, sliceFrac);
+
+          const capOn = sliceFrac >= 0.05 && sliceFrac <= 0.90;
+          captionNodes.forEach((node, idx) => {
+            const isOn = capOn && idx === activeIdx;
+            node.classList.toggle('is-on', isOn);
+            node.setAttribute('aria-hidden', isOn ? 'false' : 'true');
+            if (isOn) {
+              node.style.setProperty('--drift', `${driftPx.toFixed(2)}px`);
+              if (CHAPTERS[idx].side === 'left') leftOn = true;
+              else rightOn = true;
+            }
+          });
+        } else {
+          frameFloat = 383;
+          activeIdx = 8;
+          captionNodes.forEach((node) => {
+            node.classList.remove('is-on');
+            node.setAttribute('aria-hidden', 'true');
+          });
+        }
+
+        if (p <= 0.07) {
+          captionNodes.forEach((node) => {
+            node.classList.remove('is-on');
+            node.setAttribute('aria-hidden', 'true');
+          });
+        }
+
+        scrimLeft.classList.toggle('is-on', leftOn);
+        scrimRight.classList.toggle('is-on', rightOn);
+
+        // Rail active state
+        railNodes.forEach((tick, idx) => {
+          tick.classList.toggle('is-active', idx === activeIdx && p > 0.06 && p < 0.94);
+        });
+
+        // 3. HUD Timecode & Stage indicator
+        const frameInt = clamp(Math.round(frameFloat), 0, TOTAL_FRAMES - 1);
+        const sec = Math.floor(frameInt / FPS);
+        const rem = frameInt % FPS;
+        hudTc.textContent = `00:00:${String(sec).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+        hudFr.textContent = `FR ${String(frameInt + 1).padStart(3, '0')} / ${TOTAL_FRAMES}`;
+
+        const curCh = CHAPTERS[activeIdx];
+        hudCamDot.classList.toggle('is-b', curCh.cam === 'B');
+        hudCamLabel.textContent = curCh.camLabel;
+
+        // 4. Draw canvas cleanly
+        const drawKey = reducedMotion ? `${frameInt}:${vw}x${vh}` : `${frameFloat.toFixed(2)}:${Math.floor(now / 33)}:${vw}x${vh}`;
+        if (drawKey !== lastDrawnKey) {
+          drawStageFrame(frameFloat, p, activeIdx);
+          lastDrawnKey = drawKey;
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        initLenis();
+        runLoader();
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</body>
 </html>
