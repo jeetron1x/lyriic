@@ -29,7 +29,14 @@
 
 ## 🌟 About Lyriic
 
-**Lyriic** is a desktop music experience designed for Windows by **Jeetron1x**.
+**Lyriic** is a desktop music player and kinetic lyrics experience designed for Windows 10 and 11 by **Jeetron1x**, featuring smoky glass aesthetics, ambient lighting, and a fullscreen stage mode.
+
+### Key Highlights
+- **Kinetic Visual Stages**: Multiple playback modes including **Notch**, **Aura**, **Novel**, **Vinyl**, **Texts**, **Chats**, **Comet**, **CODE**, and **Winter** modes.
+- **Playlist Importer**: Import playlists directly from YouTube and Spotify.
+- **HD Audio & Efficiency**: High-definition audio pipeline tuned for low memory usage (`<400 MB`) with instrumental sync support.
+- **Easy Distribution**: Code-signed Windows installer, zero-install portable build, and OTA update support.
+- **Live Release Sync Website**: Interactive showcase site featuring real demo videos and automatic release syncing.
 
 All product showcases, live interactive demonstrations, documentation, and downloads are available on the official website:
 
