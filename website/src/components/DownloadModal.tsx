@@ -113,7 +113,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({ isOpen, onClose })
               </div>
             </div>
             <div className="text-right hidden sm:block">
-              <span className="text-xs font-mono text-tertiary">~82 MB</span>
+              <span className="text-xs font-mono text-tertiary">136.2 MB</span>
             </div>
           </a>
         </div>
