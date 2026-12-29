@@ -81,7 +81,7 @@ async function verify() {
   await new Promise(r => setTimeout(r, 300));
 
   const modalVisible = await page.evaluate(() => {
-    const modal = document.querySelector('[role="dialog"]');
+    const modal = document.querySelector('#download-modal.is-open[role="dialog"]');
     return !!modal;
   });
   console.log('Download Modal Opened:', modalVisible ? 'PASS' : 'FAIL');
@@ -89,6 +89,11 @@ async function verify() {
   // Close modal via Escape
   await page.keyboard.press('Escape');
   await new Promise(r => setTimeout(r, 300));
+
+  const modalClosed = await page.evaluate(() => {
+    return !document.querySelector('#download-modal.is-open[role="dialog"]');
+  });
+  console.log('Download Modal Closed via Escape:', modalClosed ? 'PASS' : 'FAIL');
 
   // 2. Mobile Verification (375x812 iPhone / Mobile width)
   console.log('\n--- 2. Mobile Verification (375x812) ---');
@@ -134,6 +139,7 @@ async function verify() {
     !desktopOverflow &&
     !mobileOverflow &&
     modalVisible &&
+    modalClosed &&
     soundToggleSuccess;
 
   if (allPassed) {
