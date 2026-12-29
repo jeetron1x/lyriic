@@ -1,8 +1,22 @@
 import puppeteer from 'puppeteer-core';
 import fs from 'fs';
-import path from 'path';
 
-const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const candidateChromePaths = [
+  process.env.CHROME_PATH,
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+].filter(Boolean);
+
+const chromePath = candidateChromePaths.find((p) => fs.existsSync(p));
+if (!chromePath) {
+  throw new Error(
+    'Chrome executable not found. Set CHROME_PATH to a valid Chrome/Chromium binary.'
+  );
+}
 
 async function verify() {
   console.log('--- Launching Chrome for Browser Verification ---');
@@ -58,7 +72,6 @@ async function verify() {
 
   // Test Download Modal interaction
   console.log('Testing Download Modal CTA click...');
-  const downloadBtn = await page.$('button');
   // Find button containing Download
   await page.evaluate(() => {
     const buttons = Array.from(document.querySelectorAll('button'));
@@ -95,29 +108,39 @@ async function verify() {
     await new Promise(r => setTimeout(r, 80));
   }
 
-  // Check interactive playground controls
-  console.log('\n--- 3. Testing Interactive Playground Controls ---');
-  const chipClickSuccess = await page.evaluate(() => {
-    const chips = Array.from(document.querySelectorAll('button'));
-    const neonChip = chips.find(c => c.textContent && c.textContent.trim() === 'Neon');
-    if (neonChip) {
-      neonChip.click();
-      return true;
-    }
-    return false;
+  // Check interactive HUD sound toggle on the served page
+  console.log('\n--- 3. Testing Interactive HUD Sound Toggle ---');
+  const soundToggleSuccess = await page.evaluate(() => {
+    const btn = document.getElementById('hud-sound-btn');
+    if (!btn) return false;
+    const before = btn.getAttribute('aria-pressed');
+    btn.click();
+    const after = btn.getAttribute('aria-pressed');
+    btn.click();
+    return before === 'false' && after === 'true';
   });
-  console.log('Clicked Playground "Neon" chip:', chipClickSuccess ? 'PASS' : 'FAIL');
+  console.log('Toggled HUD sound button:', soundToggleSuccess ? 'PASS' : 'FAIL');
 
   await browser.close();
 
   console.log('\n--- Summary ---');
-  console.log('Console Errors:', consoleErrors(consoleLogs).length);
+  const errorCount = consoleErrors(consoleLogs).length;
+  console.log('Console Errors:', errorCount);
   console.log('Page Errors:', pageErrors.length);
 
-  if (consoleErrors(consoleLogs).length === 0 && pageErrors.length === 0 && !desktopOverflow && !mobileOverflow) {
+  const allPassed =
+    errorCount === 0 &&
+    pageErrors.length === 0 &&
+    !desktopOverflow &&
+    !mobileOverflow &&
+    modalVisible &&
+    soundToggleSuccess;
+
+  if (allPassed) {
     console.log('ALL VERIFICATION CHECKS PASSED PERFECTLY!');
   } else {
-    console.log('Some checks failed or had errors.');
+    console.error('Some checks failed or had errors.');
+    process.exitCode = 1;
   }
 }
 

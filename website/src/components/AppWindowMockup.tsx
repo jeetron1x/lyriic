@@ -57,6 +57,9 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
     },
   ];
 
+  const lineCount = lyricsLines.length;
+  const activeWordCount = lyricsLines[activeLineIndex].words.length;
+
   // Looping lyric word & line progression
   useEffect(() => {
     if (!isPlaying) return;
@@ -64,27 +67,27 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
     const interval = setInterval(() => {
       setTrackProgress((prev) => (prev >= 98 ? 10 : prev + 0.8));
 
-      setActiveWordIndex((prevWord) => {
-        const currentLine = lyricsLines[activeLineIndex];
-        if (prevWord + 1 < currentLine.words.length) {
-          return prevWord + 1;
-        } else {
-          // Switch to next line or trigger instrumental
-          setActiveLineIndex((prevLine) => {
-            const nextLine = (prevLine + 1) % lyricsLines.length;
-            if (nextLine === 0) {
-              setIsInstrumental(true);
-              setTimeout(() => setIsInstrumental(false), 2400);
-            }
-            return nextLine;
-          });
-          return 0;
+      if (activeWordIndex + 1 < activeWordCount) {
+        setActiveWordIndex((prevWord) => prevWord + 1);
+      } else {
+        const nextLine = (activeLineIndex + 1) % lineCount;
+        setActiveLineIndex(nextLine);
+        setActiveWordIndex(0);
+        if (nextLine === 0) {
+          setIsInstrumental(true);
         }
-      });
+      }
     }, 450);
 
     return () => clearInterval(interval);
-  }, [isPlaying, activeLineIndex, lyricsLines.length]);
+  }, [isPlaying, activeLineIndex, activeWordIndex, activeWordCount, lineCount]);
+
+  // Reset instrumental state independently of lyric progression ticks
+  useEffect(() => {
+    if (!isInstrumental) return;
+    const timeout = setTimeout(() => setIsInstrumental(false), 2400);
+    return () => clearTimeout(timeout);
+  }, [isInstrumental]);
 
   // Halo glow style calculation
   const getHaloBorderColor = () => {
@@ -93,7 +96,13 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
   };
 
   const haloColor = getHaloBorderColor();
-  const intensityFactor = glowIntensity / 100;
+  const intensityFactor = Math.max(0, Math.min(1, glowIntensity / 100));
+  const overlayAlphaHex = Math.round(intensityFactor * 0x40)
+    .toString(16)
+    .padStart(2, '0');
+  const defaultAlphaHex = Math.round(intensityFactor * 0x50)
+    .toString(16)
+    .padStart(2, '0');
 
   return (
     <div
@@ -104,12 +113,10 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
       } ${className}`}
       style={{
         boxShadow: isOverlayMode
-          ? `0 20px 60px rgba(0,0,0,0.7), 0 0 40px ${haloColor}${Math.round(
-              intensityFactor * 40
-            ).toString(16)}`
+          ? `0 20px 60px rgba(0,0,0,0.7), 0 0 40px ${haloColor}${overlayAlphaHex}`
           : `0 25px 50px -12px rgba(0,0,0,0.8), 0 0 ${Math.round(
               intensityFactor * 30
-            )}px ${haloColor}${Math.round(intensityFactor * 50).toString(16)}`,
+            )}px ${haloColor}${defaultAlphaHex}`,
         border: `1px solid ${
           lightingMode === 'Neon'
             ? haloColor
@@ -119,13 +126,12 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
     >
       {/* Edge-lit Window Halo Border Animation */}
       <div
-        className="absolute inset-0 rounded-[24px] sm:rounded-[34px] pointer-events-none transition-opacity duration-700"
+        className={`absolute inset-0 rounded-[24px] sm:rounded-[34px] pointer-events-none transition-opacity duration-700 ${
+          lightingMode === 'Beat Pulse' ? 'animate-pulse' : ''
+        }`}
         style={{
           border: `1.5px solid ${haloColor}`,
-          opacity:
-            lightingMode === 'Beat Pulse'
-              ? 0.75 + Math.sin(Date.now() / 200) * 0.25
-              : intensityFactor * 0.6,
+          opacity: lightingMode === 'Beat Pulse' ? 0.8 : intensityFactor * 0.6,
         }}
       />
 
