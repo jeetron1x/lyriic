@@ -1391,22 +1391,32 @@
         }
       ];
 
+      function isSafeHttpsUrl(value) {
+        if (typeof value !== 'string') return false;
+        try {
+          const parsed = new URL(value);
+          return parsed.protocol === 'https:' && parsed.hostname === 'github.com';
+        } catch {
+          return false;
+        }
+      }
+
       // Real-time GitHub Release Sync (automatically updates whenever a new setup exe is published on GitHub)
       function applyReleaseData(data) {
-        if (!data || !data.tag) return;
+        if (!data || typeof data.tag !== 'string' || !data.tag.trim()) return;
         const ver = data.tag.startsWith('v') ? data.tag : `v${data.tag}`;
 
         document.querySelectorAll('[data-live-version]').forEach((el) => {
           el.textContent = ver;
         });
 
-        if (data.releaseUrl) {
+        if (isSafeHttpsUrl(data.releaseUrl)) {
           document.querySelectorAll('[data-live-release-url]').forEach((el) => {
             el.setAttribute('href', data.releaseUrl);
           });
         }
 
-        if (data.setup) {
+        if (data.setup && isSafeHttpsUrl(data.setup.url)) {
           document.querySelectorAll('[data-live-setup]').forEach((el) => el.setAttribute('href', data.setup.url));
           document.querySelectorAll('[data-live-setup-name]').forEach((el) => (el.textContent = data.setup.name));
           document.querySelectorAll('[data-live-setup-label]').forEach((el) => (el.textContent = `Download ${data.setup.name}`));
@@ -1415,7 +1425,7 @@
           }
         }
 
-        if (data.portable) {
+        if (data.portable && isSafeHttpsUrl(data.portable.url)) {
           document.querySelectorAll('[data-live-portable]').forEach((el) => el.setAttribute('href', data.portable.url));
           document.querySelectorAll('[data-live-portable-name]').forEach((el) => (el.textContent = data.portable.name));
           if (data.portable.size) {
@@ -1423,7 +1433,7 @@
           }
         }
 
-        if (data.zip) {
+        if (data.zip && isSafeHttpsUrl(data.zip.url)) {
           document.querySelectorAll('[data-live-zip]').forEach((el) => el.setAttribute('href', data.zip.url));
           document.querySelectorAll('[data-live-zip-name]').forEach((el) => (el.textContent = data.zip.name));
           if (data.zip.size) {
@@ -1455,7 +1465,7 @@
           const pkgRes = await fetch(`https://raw.githubusercontent.com/${REPO}/main/package.json`, { cache: 'no-store' });
           if (pkgRes.ok) {
             const pkg = await pkgRes.json();
-            if (pkg && pkg.version) {
+            if (pkg && typeof pkg.version === 'string' && /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(pkg.version)) {
               const v = pkg.version;
               const tag = `v${v}`;
               const payload = {
@@ -1752,13 +1762,23 @@
         else window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
       });
 
+      let lastFocusedBeforeModal = null;
+
       function openModal() {
+        lastFocusedBeforeModal = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         modalBackdrop.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
         if (lenis) lenis.stop();
+        modalClose.focus();
       }
       function closeModal() {
         modalBackdrop.classList.remove('is-open');
+        document.body.style.overflow = '';
         if (lenis && isReady) lenis.start();
+        if (lastFocusedBeforeModal) {
+          lastFocusedBeforeModal.focus();
+          lastFocusedBeforeModal = null;
+        }
       }
 
       document.querySelectorAll('[data-open-download]').forEach((btn) => {

@@ -39,13 +39,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Prevent background scroll when mobile menu is open
+  // Prevent background scroll and allow Escape to close when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!mobileMenuOpen) {
       document.body.style.overflow = '';
+      return;
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   const navLinks = [
@@ -152,6 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDownload }) => {
           className="fixed inset-0 z-50 bg-neutral flex flex-col justify-between p-8 md:hidden animate-fadeIn"
           role="dialog"
           aria-modal="true"
+          aria-label="Mobile navigation menu"
         >
           <div className="flex items-center justify-between border-b border-border-subtle pb-6">
             <Logo size="md" />

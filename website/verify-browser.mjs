@@ -1,8 +1,22 @@
 import puppeteer from 'puppeteer-core';
 import fs from 'fs';
-import path from 'path';
 
-const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const candidateChromePaths = [
+  process.env.CHROME_PATH,
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+].filter(Boolean);
+
+const chromePath = candidateChromePaths.find((p) => fs.existsSync(p));
+if (!chromePath) {
+  throw new Error(
+    'Chrome executable not found. Set CHROME_PATH to a valid Chrome/Chromium binary.'
+  );
+}
 
 async function verify() {
   console.log('--- Launching Chrome for Browser Verification ---');
@@ -58,7 +72,6 @@ async function verify() {
 
   // Test Download Modal interaction
   console.log('Testing Download Modal CTA click...');
-  const downloadBtn = await page.$('button');
   // Find button containing Download
   await page.evaluate(() => {
     const buttons = Array.from(document.querySelectorAll('button'));
@@ -111,13 +124,23 @@ async function verify() {
   await browser.close();
 
   console.log('\n--- Summary ---');
-  console.log('Console Errors:', consoleErrors(consoleLogs).length);
+  const errorCount = consoleErrors(consoleLogs).length;
+  console.log('Console Errors:', errorCount);
   console.log('Page Errors:', pageErrors.length);
 
-  if (consoleErrors(consoleLogs).length === 0 && pageErrors.length === 0 && !desktopOverflow && !mobileOverflow) {
+  const allPassed =
+    errorCount === 0 &&
+    pageErrors.length === 0 &&
+    !desktopOverflow &&
+    !mobileOverflow &&
+    modalVisible &&
+    chipClickSuccess;
+
+  if (allPassed) {
     console.log('ALL VERIFICATION CHECKS PASSED PERFECTLY!');
   } else {
-    console.log('Some checks failed or had errors.');
+    console.error('Some checks failed or had errors.');
+    process.exitCode = 1;
   }
 }
 
