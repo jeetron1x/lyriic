@@ -108,18 +108,18 @@ async function verify() {
     await new Promise(r => setTimeout(r, 80));
   }
 
-  // Check interactive playground controls
-  console.log('\n--- 3. Testing Interactive Playground Controls ---');
-  const chipClickSuccess = await page.evaluate(() => {
-    const chips = Array.from(document.querySelectorAll('button'));
-    const neonChip = chips.find(c => c.textContent && c.textContent.trim() === 'Neon');
-    if (neonChip) {
-      neonChip.click();
-      return true;
-    }
-    return false;
+  // Check interactive HUD sound toggle on the served page
+  console.log('\n--- 3. Testing Interactive HUD Sound Toggle ---');
+  const soundToggleSuccess = await page.evaluate(() => {
+    const btn = document.getElementById('hud-sound-btn');
+    if (!btn) return false;
+    const before = btn.getAttribute('aria-pressed');
+    btn.click();
+    const after = btn.getAttribute('aria-pressed');
+    btn.click();
+    return before === 'false' && after === 'true';
   });
-  console.log('Clicked Playground "Neon" chip:', chipClickSuccess ? 'PASS' : 'FAIL');
+  console.log('Toggled HUD sound button:', soundToggleSuccess ? 'PASS' : 'FAIL');
 
   await browser.close();
 
@@ -134,7 +134,7 @@ async function verify() {
     !desktopOverflow &&
     !mobileOverflow &&
     modalVisible &&
-    chipClickSuccess;
+    soundToggleSuccess;
 
   if (allPassed) {
     console.log('ALL VERIFICATION CHECKS PASSED PERFECTLY!');

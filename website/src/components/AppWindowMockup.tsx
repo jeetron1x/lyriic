@@ -64,8 +64,6 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
   useEffect(() => {
     if (!isPlaying) return;
 
-    let instrumentalTimeout: ReturnType<typeof setTimeout> | undefined;
-
     const interval = setInterval(() => {
       setTrackProgress((prev) => (prev >= 98 ? 10 : prev + 0.8));
 
@@ -77,16 +75,19 @@ export const AppWindowMockup: React.FC<AppWindowMockupProps> = ({
         setActiveWordIndex(0);
         if (nextLine === 0) {
           setIsInstrumental(true);
-          instrumentalTimeout = setTimeout(() => setIsInstrumental(false), 2400);
         }
       }
     }, 450);
 
-    return () => {
-      clearInterval(interval);
-      if (instrumentalTimeout) clearTimeout(instrumentalTimeout);
-    };
+    return () => clearInterval(interval);
   }, [isPlaying, activeLineIndex, activeWordIndex, activeWordCount, lineCount]);
+
+  // Reset instrumental state independently of lyric progression ticks
+  useEffect(() => {
+    if (!isInstrumental) return;
+    const timeout = setTimeout(() => setIsInstrumental(false), 2400);
+    return () => clearTimeout(timeout);
+  }, [isInstrumental]);
 
   // Halo glow style calculation
   const getHaloBorderColor = () => {

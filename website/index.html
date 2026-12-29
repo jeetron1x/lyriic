@@ -1465,7 +1465,7 @@
           const pkgRes = await fetch(`https://raw.githubusercontent.com/${REPO}/main/package.json`, { cache: 'no-store' });
           if (pkgRes.ok) {
             const pkg = await pkgRes.json();
-            if (pkg && typeof pkg.version === 'string' && /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(pkg.version)) {
+            if (pkg && typeof pkg.version === 'string' && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(pkg.version)) {
               const v = pkg.version;
               const tag = `v${v}`;
               const payload = {
